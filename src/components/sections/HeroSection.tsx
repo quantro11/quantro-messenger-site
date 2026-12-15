@@ -70,7 +70,7 @@ export function HeroSection({
           >
             <Sparkles className="h-3.5 w-3.5 text-[#749eff]" />
             <span>
-              v{manifest.latest_version} Yayında — Yerel Android APK &amp; Uygulama İçi Güncelleme
+              v{manifest.latest_version} Yayında — APK Gerektirmeyen OTA Güncelleme, Sticker Stüdyosu &amp; Akıllı Bildirimler
             </span>
             <ArrowRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5" />
           </a>
@@ -224,7 +224,7 @@ export function HeroSection({
                           },
                           {
                             name: 'Quantro AR-GE Çekirdek',
-                            msg: 'v21.0.0 APK SHA-256 yayınlandı',
+                            msg: `v${manifest.latest_version} OTA güncellemesi hazır 🚀`,
                             time: '21:14',
                             active: false,
                             unread: 2,
@@ -323,7 +323,7 @@ export function HeroSection({
                                 QRSA1:eyJ2IjoxLCJhbGciOiJSU0EtT0FFUC00MDk2K0FFUy0yNTYtR0NNIiwiZGhQdWIiOiJFQ0RILVAyNTYiLCJjdCI6ImY4YTlkYzIx...==
                               </code>
                             ) : (
-                              'Yeni v21.0.0 sürümünü Android cihazımdan uygulama içi güncelleyiciyle tek dokunuşla kurdum. SHA-256 doğrulaması 80ms sürdü.'
+                              `Yeni v${manifest.latest_version} güncellemesini yeni APK indirmeden uygulama içi OTA ile 2 saniyede kurdum. WhatsApp sticker paketleri de aktarıldı!`
                             )}
                             <div className="mt-1 text-right font-mono text-[10px] text-slate-500">
                               21:34
@@ -478,14 +478,14 @@ export function HeroSection({
                     <div className="my-5 grid gap-4 md:grid-cols-2">
                       <div className="rounded-xl border border-white/[0.08] bg-[#0d1018] p-4">
                         <div className="font-mono text-[10.5px] text-[#749eff]">
-                          YEREL ANDROID KÖPRÜSÜ (QuantroAndroid)
+                          OTA CANLI GÜNCELLEME + ANDROID KÖPRÜSÜ
                         </div>
                         <ul className="mt-3 space-y-2 text-xs text-slate-300">
                           {[
-                            'Same-origin /api/updates ile sürüm ve sürüm kodu denetimi',
-                            'Canlı yüzde ve KB/MB akışlı arka plan APK indirme',
-                            'Kurulum öncesi zorunlu SHA-256 kriptografik bütünlük kontrolü',
-                            'Tek dokunuşla Android FileProvider Paket Yükleyici başlatma',
+                            'Yeni APK indirmeden uygulama içinden OTA anlık önbellek güncellemesi',
+                            'Canlı /api/updates + GitHub CI/CD ile uygulama ve tanıtım sitesi otomatik senkron',
+                            'İlk kurulum için SHA-256 kriptografik doğrulamalı imzalı Android APK',
+                            'Tek dokunuşla Android FileProvider Paket Yükleyici & önbellek temizleme köprüsü',
                           ].map((line) => (
                             <li key={line} className="flex items-start gap-2">
                               <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />

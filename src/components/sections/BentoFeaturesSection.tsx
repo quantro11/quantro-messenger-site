@@ -121,10 +121,10 @@ export function BentoFeaturesSection() {
           {/* Card 3 — 2 cols */}
           <BentoCard
             className="md:col-span-2"
-            badge="DTLS-SRTP"
+            badge="DTLS-SRTP · AYNASIZ"
             icon={<PhoneCall className="h-5 w-5 text-[#a79bff]" />}
-            title="WebRTC Şifreli Sesli & Görüntülü Arama"
-            description="İki cihaz arası canlı sinyalizasyon, TURN IP gizleme (relay politikası) ve düşük veri modu (480×360@15fps)."
+            title="Aynasız HD Görüntülü Arama & Kayan Bildirimler"
+            description="Aynalama olmadan gerçek görüntü, canlı ön/arka kamera değişimi, WhatsApp tarzı okunabilir bildirimler, hızlı yanıt ve tek tıkla arama reddetme mesajları."
           >
             <div className="flex items-center justify-between rounded-2xl border border-white/[0.07] bg-black/40 px-4 py-3">
               <div className="flex items-end gap-1">
@@ -167,10 +167,10 @@ export function BentoFeaturesSection() {
           {/* Card 5 — 2 cols */}
           <BentoCard
             className="md:col-span-2"
-            badge="10 DİL · 1.800+ EMOJİ"
+            badge="STICKER · /KOMUT · ODAK"
             icon={<Smile className="h-5 w-5 text-amber-300" />}
-            title="Tam Ergonomi, PIN Sohbet Kilidi & 10 Dil"
-            description="Sıfır CDN ile 1.800+ Unicode emoji, sınırsız ifade bırakma, PBKDF2-SHA256 gizli sohbet kilidi, .qbackup şifreli yedek ve 10 dilde tam destek."
+            title="WhatsApp Sticker Aktarımı & Zamanlanmış Mesajlar"
+            description="WhatsApp .webp ve .wastickers paketlerini doğrudan içe aktarın, tam ekran profil fotoğrafı inceleyin, zamanlanmış E2EE mesajlar ve /komut şablonları kullanın."
           >
             <div className="flex flex-wrap gap-1.5">
               {['🔒', '⚛️', '🇹🇷', '🛡️', '🚀', '✨', '❤️‍🔥'].map((em) => (
@@ -190,27 +190,27 @@ export function BentoFeaturesSection() {
           {/* Card 6 — Full 6 cols highlighting the new In-App Update Engine */}
           <BentoCard
             className="md:col-span-6"
-            badge="YENİ · v21.0.0"
+            badge="YENİ · v22.0.0 OTA"
             icon={<RefreshCw className="h-5 w-5 text-emerald-400" />}
-            title="Uygulama İçi Otonom Güncelleme Motoru (Android APK + PWA)"
-            description="Kullanıcılar artık yeni sürüm çıktığında siteye dönmeden doğrudan Ayarlar → Uygulama güncellemeleri bölümünden sürüm notlarını görebilir, SHA-256 doğrulamasıyla en yeni APK'yı uygulama içinden indirip kurabilir."
+            title="APK Gerektirmeyen Uygulama İçi OTA Güncelleme & Otomatik CI Senkronu"
+            description="Yeni bir güncelleme çıktığında her defasında yeni APK indirmeye son: Ayarlar → Uygulama güncellemeleri üzerinden tek dokunuşla OTA olarak uygulama içinden güncelleyin. Tanıtım sitesi ve indirme bağlantıları da CI/CD ile otomatik senkronize kalır."
           >
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {[
                 {
-                  step: '01 · DENETLE',
-                  title: 'Otomatik Sürüm Bildirimi',
-                  sub: 'Açılışta arka planda /api/updates kontrolü ve üst bildirim şeridi.',
+                  step: '01 · OTA İNDİR',
+                  title: 'Yeni APK Gerekmez',
+                  sub: 'Uygulama açılışta /api/updates build kimliğini denetler, yeni sürümleri doğrudan önbelleğe çeker.',
                 },
                 {
                   step: '02 · DOĞRULA',
-                  title: 'İstemci Tarafı SHA-256',
-                  sub: 'İndirilen her APK byte düzeyinde SHA-256 ile doğrulanır, bozuk paket engellenir.',
+                  title: 'SHA-256 & Otomatik CI',
+                  sub: 'Her sürümde APK CI/CD ile yeniden imzalanır, SHA-256 özeti ve canlı indirme bağlantısı otomatik güncellenir.',
                 },
                 {
-                  step: '03 · KUR',
-                  title: 'Tek Dokunuşlu Yükleyici',
-                  sub: 'Android köprüsü (QuantroAndroid) ile doğrudan Android Paket Yükleyici açılır.',
+                  step: '03 · UYGULA',
+                  title: 'Anında Yenileme',
+                  sub: 'Android WebView önbelleği ve Service Worker tek dokunuşla tazelenir, mesajlarınız ve anahtarlarınız korunur.',
                 },
               ].map((item) => (
                 <div

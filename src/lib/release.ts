@@ -2,6 +2,8 @@ export interface ApkInfo {
   filename: string;
   url: string;
   latest_url: string;
+  absolute_url?: string;
+  absolute_latest_url?: string;
   package_id: string;
   size_bytes: number;
   size_label: string;
@@ -9,6 +11,12 @@ export interface ApkInfo {
   min_android: string;
   target_android: string;
   signed_schemes: string[];
+}
+
+export interface OtaInfo {
+  version: string;
+  build_id: string;
+  requires_apk_update?: boolean;
 }
 
 export interface ReleaseEntry {
@@ -25,32 +33,55 @@ export interface ReleaseManifest {
   release_date: string;
   channel: string;
   github_release_url: string;
+  ota?: OtaInfo;
   apk: ApkInfo;
   releases: ReleaseEntry[];
+  sync_source?: 'live' | 'local' | 'fallback';
 }
 
 export const LIVE_APP_URL = 'https://quantro-messenger.vercel.app';
+export const LIVE_UPDATES_API = `${LIVE_APP_URL}/api/updates`;
 export const GITHUB_REPO_URL = 'https://github.com/quantro11/Quantro-Messenger';
 
 export const FALLBACK_MANIFEST: ReleaseManifest = {
-  latest_version: '21.0.0',
-  version_code: 21000,
+  latest_version: '22.0.0',
+  version_code: 22000,
   release_date: '2026-12-15',
   channel: 'stable',
   github_release_url: `${GITHUB_REPO_URL}/releases`,
+  ota: {
+    version: '22.0.0',
+    build_id: 'v22.0.0',
+    requires_apk_update: false,
+  },
   apk: {
-    filename: 'quantro-messenger-v21.0.0.apk',
-    url: './downloads/quantro-messenger-v21.0.0.apk',
-    latest_url: './downloads/quantro-messenger-latest.apk',
+    filename: 'quantro-messenger-v22.0.0.apk',
+    url: '/downloads/quantro-messenger-v22.0.0.apk',
+    latest_url: '/downloads/quantro-messenger-latest.apk',
+    absolute_url: `${LIVE_APP_URL}/downloads/quantro-messenger-v22.0.0.apk`,
+    absolute_latest_url: `${LIVE_APP_URL}/downloads/quantro-messenger-latest.apk`,
     package_id: 'com.quantro.messenger',
     size_bytes: 54081,
     size_label: '52.8 KB',
-    sha256: 'd020f76182d69bd0a09a382924d83dc0410f6a01c31bbc7c3320617f6e005831',
+    sha256: 'e8609b57d4939e301d513ea9fafe7ad9870fc24e4a5fedfbfff836f1c98a30d1',
     min_android: 'Android 8.0+ (API 26)',
     target_android: 'Android 14 (API 34)',
     signed_schemes: ['APK Signature v2', 'APK Signature v3'],
   },
   releases: [
+    {
+      version: '22.0.0',
+      version_code: 22000,
+      date: '2026-12-15',
+      title: 'Uygulama İçi OTA Güncelleme, WhatsApp Tarzı Bildirim/Arama & Sticker Stüdyosu',
+      highlights: [
+        'Yeni APK indirmeden uygulama içinden tek dokunuşla OTA (Over-The-Air) anında güncelleme & önbellek yenileme',
+        'WhatsApp tarzı okunabilir E2EE mesaj bildirimi (hızlı yanıt & okundu işaretleme) ve kayan arama kartı',
+        'Tam Sticker Stüdyosu: 4 dahili paket (26 çıkartma), WhatsApp .webp / .wastickers doğrudan aktarım ve özel çıkartma oluşturma',
+        'Görüntülü aramada aynalama kaldırıldı, canlı ön/arka kamera değiştirme ve tam ekran profil fotoğrafı görüntüleyici eklendi',
+        'WhatsApp ötesi üretkenlik: Zamanlanmış E2EE mesajlar, /komut hızlı şablonları ve Odak Modu (Sessiz Saatler)',
+      ],
+    },
     {
       version: '21.0.0',
       version_code: 21000,
@@ -60,7 +91,6 @@ export const FALLBACK_MANIFEST: ReleaseManifest = {
         'Ayarlar → Uygulama Güncellemeleri ile uygulama içinden tek dokunuşla sürüm denetimi ve APK indirme',
         'İndirilen APK paketlerinde istemci tarafı Web Crypto / Android SHA-256 kriptografik bütünlük doğrulaması',
         'Android APK yerleşik köprüsü (QuantroAndroid) ile doğrudan Android paket yükleyici entegrasyonu',
-        'PWA Service Worker anlık önbellek güncelleme denetimi ve sürüm geçmişi zaman çizelgesi',
       ],
     },
     {
@@ -85,39 +115,65 @@ export const FALLBACK_MANIFEST: ReleaseManifest = {
         '250 satırlık pencerelemeli DOM budama ile 60fps akıcı sohbet akışı',
       ],
     },
-    {
-      version: '10.0.0',
-      version_code: 10000,
-      date: '2026-11-28',
-      title: '1.800+ Çevrimdışı Unicode Emoji & WhatsApp Ergonomisi',
-      highlights: [
-        'Sıfır CDN ile 9 kategoride 1.800+ Unicode emoji ve sınırsız ifade bırakma',
-        '50 MB parçalı E2EE dosya aktarımı, canlı SSE ve WebRTC şifreli sesli/görüntülü arama',
-        'Zero-Trust BFF, HttpOnly AES-256-GCM oturum çerezi ve 91+ otomatik güvenlik testi',
-      ],
-    },
   ],
+  sync_source: 'fallback',
 };
 
 export function resolveApkDownloadUrl(manifest: ReleaseManifest): string {
   const filename = manifest.apk.filename || `quantro-messenger-v${manifest.latest_version}.apk`;
-  // Relative to current site deployment (works both standalone at / and sub-hosted at /tanitim/)
+  // Live API source always points directly to the latest auto-deployed Quantro Messenger APK
+  if (manifest.sync_source === 'live') {
+    if (manifest.apk.absolute_url?.startsWith('https://')) {
+      return manifest.apk.absolute_url;
+    }
+    return `${LIVE_APP_URL}/downloads/${filename}`;
+  }
   return `./downloads/${filename}`;
 }
 
+export function resolveAbsoluteApkUrl(manifest: ReleaseManifest): string {
+  const direct = resolveApkDownloadUrl(manifest);
+  if (direct.startsWith('http://') || direct.startsWith('https://')) return direct;
+  if (typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
+    return new URL(direct, window.location.href).toString();
+  }
+  return `${LIVE_APP_URL}/downloads/${manifest.apk.filename || 'quantro-messenger-latest.apk'}`;
+}
+
 export async function fetchReleaseManifest(): Promise<ReleaseManifest> {
-  const candidates = ['./downloads/release-manifest.json', '/api/updates'];
-  for (const url of candidates) {
+  // Priority order ensures Quantro-Messenger pushes AUTOMATICALLY reflect here with zero manual sync:
+  // 1) Same-origin /api/updates (when served under quantro-messenger.vercel.app/tanitim/)
+  // 2) Live CORS-enabled https://quantro-messenger.vercel.app/api/updates
+  // 3) Bundled ./downloads/release-manifest.json fallback
+  const sameOriginApp =
+    typeof window !== 'undefined' && window.location.origin === LIVE_APP_URL;
+
+  const candidates: Array<{ url: string; source: 'live' | 'local' }> = sameOriginApp
+    ? [
+        { url: '/api/updates', source: 'live' },
+        { url: './downloads/release-manifest.json', source: 'local' },
+      ]
+    : [
+        { url: LIVE_UPDATES_API, source: 'live' },
+        { url: './downloads/release-manifest.json', source: 'local' },
+      ];
+
+  for (const cand of candidates) {
     try {
-      const resp = await fetch(url, { cache: 'no-store' });
+      const resp = await fetch(cand.url, { cache: 'no-store' });
       if (!resp.ok) continue;
       const data = await resp.json();
       if (data && typeof data.latest_version === 'string' && data.apk) {
         return {
           ...FALLBACK_MANIFEST,
           ...data,
+          ota: data.ota ? { ...FALLBACK_MANIFEST.ota, ...data.ota } : FALLBACK_MANIFEST.ota,
           apk: { ...FALLBACK_MANIFEST.apk, ...data.apk },
-          releases: Array.isArray(data.releases) && data.releases.length ? data.releases : FALLBACK_MANIFEST.releases,
+          releases:
+            Array.isArray(data.releases) && data.releases.length
+              ? data.releases
+              : FALLBACK_MANIFEST.releases,
+          sync_source: cand.source,
         };
       }
     } catch {
@@ -131,10 +187,20 @@ export async function downloadVerifiedApk(
   manifest: ReleaseManifest,
   onProgress: (state: { percent: number; label: string }) => void,
 ): Promise<{ sha256: string; verified: boolean; sizeBytes: number }> {
-  const url = resolveApkDownloadUrl(manifest);
-  onProgress({ percent: 8, label: 'Sunucuya bağlanılıyor...' });
+  const primaryUrl = resolveApkDownloadUrl(manifest);
+  const fallbackUrl = `./downloads/${manifest.apk.filename || 'quantro-messenger-latest.apk'}`;
+  onProgress({ percent: 8, label: 'En güncel imzalı paket sunucudan alınıyor...' });
 
-  const resp = await fetch(url, { cache: 'no-store' });
+  let resp: Response;
+  try {
+    resp = await fetch(primaryUrl, { cache: 'no-store' });
+    if (!resp.ok && primaryUrl !== fallbackUrl) {
+      resp = await fetch(fallbackUrl, { cache: 'no-store' });
+    }
+  } catch {
+    resp = await fetch(fallbackUrl, { cache: 'no-store' });
+  }
+
   if (!resp.ok) {
     throw new Error(`APK indirilemedi (HTTP ${resp.status})`);
   }

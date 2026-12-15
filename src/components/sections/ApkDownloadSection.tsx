@@ -18,6 +18,7 @@ import {
   GITHUB_REPO_URL,
   LIVE_APP_URL,
   downloadVerifiedApk,
+  resolveAbsoluteApkUrl,
   type ReleaseManifest,
 } from '../../lib/release';
 import { BorderBeam } from '../ui/BorderBeam';
@@ -35,13 +36,8 @@ export function ApkDownloadSection({ manifest }: { manifest: ReleaseManifest }) 
   const [downloadError, setDownloadError] = useState<string | null>(null);
   const [copiedSha, setCopiedSha] = useState(false);
 
-  const apkAbsoluteUrl = useMemo(() => {
-    const filename = manifest.apk.filename || `quantro-messenger-v${manifest.latest_version}.apk`;
-    if (typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
-      return new URL(`./downloads/${filename}`, window.location.href).toString();
-    }
-    return `${LIVE_APP_URL}/downloads/${filename}`;
-  }, [manifest]);
+  const apkAbsoluteUrl = useMemo(() => resolveAbsoluteApkUrl(manifest), [manifest]);
+  const liveOtaBuild = manifest.ota?.build_id || `v${manifest.latest_version}`;
 
   const handleDownload = async () => {
     if (downloading) return;
@@ -136,7 +132,10 @@ export function ApkDownloadSection({ manifest }: { manifest: ReleaseManifest }) 
 
               <div className="flex items-center gap-2 font-mono text-xs text-emerald-300">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-                <span>APK Signature v2 + v3 Doğrulandı</span>
+                <span>
+                  {manifest.sync_source === 'live' ? 'Canlı Otomatik Senkron' : 'Doğrulandı'} ·{' '}
+                  {liveOtaBuild}
+                </span>
               </div>
             </div>
 
@@ -161,9 +160,11 @@ export function ApkDownloadSection({ manifest }: { manifest: ReleaseManifest }) 
                       Quantro Messenger Android APK
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                      Yerel Android WebView konteyneri, WebRTC donanım izin köprüsü ve yerleşik{' '}
-                      <strong className="text-white">uygulama içi APK güncelleyici</strong> ile
-                      ultra hafif, sıfır izleyicili kurulum paketi.
+                      APK&apos;yı <strong className="text-white">yalnızca bir kez</strong> kurun;
+                      sonraki tüm özellikler, güvenlik yamaları ve arayüz yenilikleri yeni APK
+                      indirmeye gerek kalmadan{' '}
+                      <strong className="text-emerald-300">uygulama içinden OTA</strong> olarak
+                      anında güncellenir.
                     </p>
 
                     {/* Real Metadata Spec Grid */}
@@ -202,7 +203,7 @@ export function ApkDownloadSection({ manifest }: { manifest: ReleaseManifest }) 
                       </ShimmerButton>
 
                       <a
-                        href={`./downloads/${manifest.apk.filename}`}
+                        href={apkAbsoluteUrl}
                         download={manifest.apk.filename}
                         className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-5 py-3.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.08]"
                       >
@@ -297,8 +298,8 @@ export function ApkDownloadSection({ manifest }: { manifest: ReleaseManifest }) 
                         },
                         {
                           n: '3',
-                          t: 'Uygulama İçinden Güncel Kalın',
-                          d: 'Sonraki tüm sürümler Ayarlar → Uygulama güncellemeleri üzerinden otomatik kurulur.',
+                          t: 'Yeni APK İndirmeden OTA Güncel Kalın',
+                          d: 'Sonraki tüm sürümler Ayarlar → Uygulama güncellemeleri üzerinden tek dokunuşla uygulama içi OTA olarak uygulanır.',
                         },
                       ].map((step) => (
                         <div key={step.n} className="flex items-start gap-3">
@@ -439,30 +440,36 @@ export function ApkDownloadSection({ manifest }: { manifest: ReleaseManifest }) 
         >
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
-              <RefreshCw className="h-3.5 w-3.5" /> UYGULAMA İÇİ GÜNCELLEME BÖLÜMÜ
+              <RefreshCw className="h-3.5 w-3.5" /> GERÇEK UYGULAMA İÇİ OTA GÜNCELLEME &amp; CANLI CI/CD
             </div>
             <h3 className="mt-3 text-2xl font-bold tracking-tight text-white">
-              Mağaza Beklemeden, Uygulama İçinden Güvenle Güncelleyin
+              Her Sürümde Yeni APK İndirmeden Uygulama İçinden Güncelleyin
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Quantro Messenger v{manifest.latest_version} ile gelen{' '}
-              <strong className="text-slate-200">Ayarlar → Uygulama güncellemeleri</strong> bölümü,
-              same-origin <code className="font-mono text-xs text-[#8cb4ff]">/api/updates</code>{' '}
-              üzerinden yeni sürümü denetler, canlı ilerleme çubuğuyla indirir ve Android Paket
-              Yükleyici&apos;yi doğrudan başlatır.
+              Quantro Messenger v{manifest.latest_version} ile{' '}
+              <strong className="text-slate-200">Ayarlar → Uygulama güncellemeleri</strong> bölümü
+              yeni sürümleri doğrudan uygulama içinden{' '}
+              <strong className="text-emerald-300">OTA (Over-The-Air)</strong> olarak indirir ve
+              önbelleği anında yeniler. Tanıtım sitesindeki indirme linki ve sürüm kartı da canlı{' '}
+              <code className="font-mono text-xs text-[#8cb4ff]">/api/updates</code> uç noktasıyla
+              her CI dağıtımında otomatik senkronize olur.
             </p>
           </div>
 
           <div className="rounded-2xl border border-white/[0.08] bg-black/50 p-4 font-mono text-xs">
             <div className="flex items-center justify-between border-b border-white/[0.07] pb-2.5 text-slate-400">
-              <span>GET /api/updates?current=20.0.0</span>
-              <span className="text-emerald-400">200 OK</span>
+              <span>GET /api/updates?current=21.0.0</span>
+              <span className="text-emerald-400">200 OK · CORS</span>
             </div>
             <pre className="mt-3 overflow-x-auto text-[11px] leading-relaxed text-slate-300">
 {`{
   "ok": true,
   "latest_version": "${manifest.latest_version}",
-  "update_available": true,
+  "ota_update_available": true,
+  "ota": {
+    "build_id": "${liveOtaBuild}",
+    "requires_apk_update": false
+  },
   "apk": {
     "size_label": "${manifest.apk.size_label}",
     "sha256": "${manifest.apk.sha256.slice(0, 22)}..."
