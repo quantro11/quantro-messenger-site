@@ -6,10 +6,10 @@ import { LIVE_APP_URL, type ReleaseManifest } from '../../lib/release';
 import { QuantroLogo } from '../ui/QuantroLogo';
 
 const NAV_LINKS = [
-  { href: '#mimari', label: 'Kuantum Mimari' },
+  { href: '#mimari', label: 'ML-KEM-768 Mimari' },
   { href: '#ozellikler', label: 'Özellikler' },
+  { href: '#fiyatlandirma', label: 'Fiyatlandırma' },
   { href: '#apk-indir', label: 'APK İndir' },
-  { href: '#guncellemeler', label: 'Uygulama İçi Güncelleme' },
   { href: '#sss', label: 'SSS' },
 ];
 
@@ -42,7 +42,7 @@ export function Navbar({ manifest }: { manifest: ReleaseManifest }) {
             </span>
             <span className="hidden items-center gap-1.5 font-mono text-[10px] text-emerald-400/90 sm:inline-flex">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-              v{manifest.latest_version} · QRSA1 + PQC
+              v{manifest.latest_version} · ML-KEM-768 + PQC
             </span>
           </div>
         </a>

@@ -70,7 +70,7 @@ export function HeroSection({
           >
             <Sparkles className="h-3.5 w-3.5 text-[#749eff]" />
             <span>
-              v{manifest.latest_version} Yayında — APK Gerektirmeyen OTA Güncelleme, Sticker Stüdyosu &amp; Akıllı Bildirimler
+              v{manifest.latest_version} Yayında — Gerçek NIST FIPS 203 ML-KEM-768 Post-Kuantum E2EE, Kurumsal Yönetim &amp; OTA
             </span>
             <ArrowRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5" />
           </a>
@@ -91,9 +91,9 @@ export function HeroSection({
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-            ANU Kuantum Vakum Entropisi, BB84 QKD dinleyici tespiti, RSA-OAEP-4096, ECDH Double
-            Ratchet ve AES-256-GCM ile korunan; sıfır CDN ve sıfır tarayıcı anahtarıyla çalışan
-            yeni nesil mesajlaşma platformu.
+            Gerçek NIST FIPS 203 ML-KEM-768 Post-Kuantum KEM, RSA-OAEP-4096, ECDH Double Ratchet,
+            Android FLAG_SECURE kalkanlı odalar, numarasız kurulumsuz misafir davetleri ve tek komut
+            On-Premise Docker egemenliği — tek platformda.
           </p>
         </motion.div>
 
@@ -131,7 +131,7 @@ export function HeroSection({
           className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11.5px] text-slate-400"
         >
           <span className="inline-flex items-center gap-1.5">
-            <Lock className="h-3.5 w-3.5 text-[#5b8cff]" /> RSA-OAEP-4096 + AES-256-GCM
+            <Lock className="h-3.5 w-3.5 text-[#5b8cff]" /> NIST ML-KEM-768 + RSA-4096
           </span>
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" /> SHA-256 İmzalı APK
@@ -140,7 +140,7 @@ export function HeroSection({
             <RefreshCw className="h-3.5 w-3.5 text-[#a79bff]" /> Uygulama İçi Güncelleme
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Radio className="h-3.5 w-3.5 text-emerald-400" /> 91+ Otomatik Güvenlik Testi
+            <Radio className="h-3.5 w-3.5 text-emerald-400" /> 115+ Otomatik Güvenlik Testi
           </span>
         </motion.div>
 
@@ -176,7 +176,7 @@ export function HeroSection({
                 >
                   {[
                     { id: 'chat' as const, label: 'Kuantum Sohbet' },
-                    { id: 'bb84' as const, label: 'BB84 Eve Testi' },
+                    { id: 'bb84' as const, label: 'BB84 Simülatörü (Eğitim)' },
                     { id: 'updater' as const, label: 'Uygulama İçi Güncelleme' },
                   ].map((tab) => (
                     <button

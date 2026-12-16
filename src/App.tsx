@@ -5,6 +5,7 @@ import { HeroSection } from './components/sections/HeroSection';
 import { TrustMarquee } from './components/sections/TrustMarquee';
 import { ArchitectureBeamSection } from './components/sections/ArchitectureBeamSection';
 import { BentoFeaturesSection } from './components/sections/BentoFeaturesSection';
+import { PricingSection } from './components/sections/PricingSection';
 import { ApkDownloadSection } from './components/sections/ApkDownloadSection';
 import { MetricsAndFaqSection } from './components/sections/MetricsAndFaqSection';
 
@@ -27,6 +28,7 @@ export function App() {
         <TrustMarquee />
         <ArchitectureBeamSection />
         <BentoFeaturesSection />
+        <PricingSection />
         <ApkDownloadSection manifest={manifest} />
         <MetricsAndFaqSection manifest={manifest} onQuickDownload={scrollToDownload} />
       </main>

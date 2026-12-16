@@ -44,31 +44,43 @@ export const LIVE_UPDATES_API = `${LIVE_APP_URL}/api/updates`;
 export const GITHUB_REPO_URL = 'https://github.com/quantro11/Quantro-Messenger';
 
 export const FALLBACK_MANIFEST: ReleaseManifest = {
-  latest_version: '23.0.0',
-  version_code: 23000,
+  latest_version: '24.0.0',
+  version_code: 24000,
   release_date: '2026-12-16',
   channel: 'stable',
   github_release_url: `${GITHUB_REPO_URL}/releases`,
   ota: {
-    version: '23.0.0',
-    build_id: 'v23.0.0',
+    version: '24.0.0',
+    build_id: 'v24.0.0',
     requires_apk_update: false,
   },
   apk: {
-    filename: 'quantro-messenger-v23.0.0.apk',
-    url: '/downloads/quantro-messenger-v23.0.0.apk',
+    filename: 'quantro-messenger-v24.0.0.apk',
+    url: '/downloads/quantro-messenger-v24.0.0.apk',
     latest_url: '/downloads/quantro-messenger-latest.apk',
-    absolute_url: `${LIVE_APP_URL}/downloads/quantro-messenger-v23.0.0.apk`,
+    absolute_url: `${LIVE_APP_URL}/downloads/quantro-messenger-v24.0.0.apk`,
     absolute_latest_url: `${LIVE_APP_URL}/downloads/quantro-messenger-latest.apk`,
     package_id: 'com.quantro.messenger',
     size_bytes: 54081,
     size_label: '52.8 KB',
-    sha256: 'f9c70e2766f1102f09ff4262080f6156fe6a2ff911b2b4214331263d4a6b9b8b',
+    sha256: '7133f17349ea83411b6219a579c7809a234be543e470d24be71c23296cffc906',
     min_android: 'Android 8.0+ (API 26)',
     target_android: 'Android 14 (API 34)',
     signed_schemes: ['APK Signature v2', 'APK Signature v3'],
   },
   releases: [
+    {
+      version: '24.0.0',
+      version_code: 24000,
+      date: '2026-12-16',
+      title: 'Sovereign Post-Kuantum (Gerçek NIST FIPS 203 ML-KEM-768), WebSocket, Arka Plan Push & Kurumsal Admin Paneli',
+      highlights: [
+        'Gerçek NIST FIPS 203 ML-KEM-768 (1184B pk / 1088B ct) + RSA-OAEP-4096 + AES-256-GCM hibrit post-kuantum E2EE',
+        'Çevrimdışı PreKey Bundle sunucusu: karşı taraf çevrimdışı olsa bile ilk mesajdan itibaren tam ML-KEM-768 E2EE',
+        'Gerçek arka plan VAPID Web Push gönderici ve 50K+ bağlantılı kalıcı WebSocket Gateway + Docker Sovereign On-Premise',
+        'Quantro Pro / Vault Teams / Sovereign planları, Kurumsal Yönetim Paneli (anında oturum iptali + KVKK JSON rapor) ve SLA metrikleri',
+      ],
+    },
     {
       version: '23.0.0',
       version_code: 23000,
@@ -153,6 +165,15 @@ export function resolveAbsoluteApkUrl(manifest: ReleaseManifest): string {
   return `${LIVE_APP_URL}/downloads/${manifest.apk.filename || 'quantro-messenger-latest.apk'}`;
 }
 
+function compareSemver(a: string, b: string): number {
+  const pa = String(a || '0.0.0').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+  const pb = String(b || '0.0.0').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < 3; i++) {
+    if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+  }
+  return 0;
+}
+
 export async function fetchReleaseManifest(): Promise<ReleaseManifest> {
   // Priority order ensures Quantro-Messenger pushes AUTOMATICALLY reflect here with zero manual sync:
   // 1) Same-origin /api/updates (when served under quantro-messenger.vercel.app/tanitim/)
@@ -177,6 +198,9 @@ export async function fetchReleaseManifest(): Promise<ReleaseManifest> {
       if (!resp.ok) continue;
       const data = await resp.json();
       if (data && typeof data.latest_version === 'string' && data.apk) {
+        if (compareSemver(data.latest_version, FALLBACK_MANIFEST.latest_version) < 0) {
+          continue;
+        }
         return {
           ...FALLBACK_MANIFEST,
           ...data,
