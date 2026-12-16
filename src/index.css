@@ -7,135 +7,36 @@
 
 @layer base {
   html {
-    background-color: #050608;
-    color: #f2f4f8;
+    background-color: #09090b;
+    color: #f4f4f5;
     font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   body {
     overflow-x: hidden;
-    background-color: #050608;
+    background-color: #09090b;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
   }
 }
 
-/* 21st.dev Keyframes — Shimmer, BorderBeam, Marquee, Spotlight */
-@keyframes shimmer-slide {
-  to {
-    transform: translate(calc(100cqw - 100%), 0);
-  }
-}
-
-@keyframes spin-around {
-  0% {
-    transform: translateZ(0) rotate(0);
-  }
-  15%,
-  35% {
-    transform: translateZ(0) rotate(90deg);
-  }
-  65%,
-  85% {
-    transform: translateZ(0) rotate(270deg);
-  }
-  100% {
-    transform: translateZ(0) rotate(360deg);
-  }
-}
-
-@keyframes border-beam-move {
-  100% {
-    offset-distance: 100%;
-  }
-}
-
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-100% - var(--gap, 1rem)));
-  }
-}
-
-@keyframes spotlight-in {
-  0% {
-    opacity: 0;
-    transform: translate(-72%, -62%) scale(0.5);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -40%) scale(1);
-  }
-}
-
-@keyframes aurora-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(2%, -2%, 0) scale(1.04);
-  }
-}
-
-.animate-shimmer-slide {
-  animation: shimmer-slide var(--speed, 3s) ease-in-out infinite alternate;
-}
-
-.animate-spin-around {
-  animation: spin-around calc(var(--speed, 3s) * 2) infinite linear;
-}
-
-.animate-marquee {
-  animation: marquee-scroll var(--duration, 38s) linear infinite;
-}
-
-.animate-marquee-reverse {
-  animation: marquee-scroll var(--duration, 38s) linear infinite reverse;
-}
-
-.animate-spotlight {
-  animation: spotlight-in 1.6s ease 0.25s 1 forwards;
-}
-
-.animate-aurora {
-  animation: aurora-float 14s ease-in-out infinite;
-}
-
-/* Subtle perspective architectural dot-grid */
-.bg-quantum-grid {
-  background-size: 44px 44px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
-}
-
-.bg-quantum-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Hairline obsidian surface utility */
-.obsidian-card {
-  background: linear-gradient(180deg, rgba(19, 22, 30, 0.88) 0%, rgba(11, 13, 18, 0.94) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.085);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.055),
-    0 24px 60px -20px rgba(0, 0, 0, 0.72);
-}
-
-/* Custom scrollbar */
+/* Restrained scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #050608;
+  background: #09090b;
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.14);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(91, 140, 255, 0.45);
+  background: rgba(255, 255, 255, 0.28);
 }

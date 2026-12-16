@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { FALLBACK_MANIFEST, fetchReleaseManifest, type ReleaseManifest } from './lib/release';
 import { Navbar } from './components/sections/Navbar';
 import { HeroSection } from './components/sections/HeroSection';
-import { TrustMarquee } from './components/sections/TrustMarquee';
 import { ArchitectureBeamSection } from './components/sections/ArchitectureBeamSection';
 import { BentoFeaturesSection } from './components/sections/BentoFeaturesSection';
 import { PricingSection } from './components/sections/PricingSection';
@@ -21,11 +20,10 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050608] text-[#f2f4f8]">
+    <div className="min-h-screen bg-[#09090b] text-[#f4f4f5]">
       <Navbar manifest={manifest} />
       <main>
         <HeroSection manifest={manifest} onQuickDownload={scrollToDownload} />
-        <TrustMarquee />
         <ArchitectureBeamSection />
         <BentoFeaturesSection />
         <PricingSection />

@@ -1,81 +1,78 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Building2, Check, Crown, Minus, Server, ShieldCheck, Sparkles, X } from 'lucide-react';
-import { LIVE_APP_URL, GITHUB_REPO_URL } from '../../lib/release';
-import { BorderBeam } from '../ui/BorderBeam';
-import { GlowingEffect } from '../ui/GlowingEffect';
+import { Check, Minus, X } from 'lucide-react';
+import { GITHUB_REPO_URL, LIVE_APP_URL } from '../../lib/release';
 
 const PLANS = [
   {
     id: 'free',
     name: 'Quantro Free',
-    badge: 'BİREYSEL',
+    audience: 'Bireysel',
     priceTr: '0 TL',
     priceUsd: '$0',
-    period: '/ sonsuza dek',
-    desc: 'Kişisel iletişim için sıfır reklam, sıfır izleyici ve gerçek post-kuantum gizlilik.',
+    period: '/ süresiz',
+    desc: 'Kişisel kullanım için reklamsız, izleyicisiz post-kuantum mesajlaşma.',
     highlight: false,
     cta: 'Ücretsiz Başla',
     href: LIVE_APP_URL,
     perks: [
-      'Gerçek NIST FIPS 203 ML-KEM-768 + RSA-4096 E2EE',
-      'Sınırsız mesaj, sesli & aynasız görüntülü arama',
-      'Kalkanlı gizli oda & WhatsApp sticker aktarımı',
+      'NIST FIPS 203 ML-KEM-768 + RSA-4096 E2EE',
+      'Sınırsız mesaj, sesli ve aynasız görüntülü arama',
+      'Kalkanlı gizli oda ve WhatsApp sticker aktarımı',
       '50 MB parçalı E2EE dosya paylaşımı',
     ],
   },
   {
     id: 'pro',
     name: 'Quantro Pro',
-    badge: 'PROFESYONEL',
+    audience: 'Profesyonel',
     priceTr: '149 TL',
     priceUsd: '$4.99',
     period: '/ ay',
-    desc: 'Avukat, doktor, danışman ve üst düzey bireysel profesyoneller için.',
+    desc: 'Avukat, doktor, danışman ve bağımsız uzmanlar için genişletilmiş kapasite.',
     highlight: false,
     cta: "Pro'ya Geç",
     href: LIVE_APP_URL,
     perks: [
-      '2 GB’a kadar parçalı E2EE dosya & bulut .qbackup',
+      '2 GB’a kadar parçalı E2EE dosya ve şifreli bulut yedeği',
       'Sınırsız çalışma alanı (İş / Aile / Müvekkil)',
-      'Sınırsız cihaz içi sesli döküm arama & zamanlama',
-      'Özel takma ad davet linki & öncelikli TURN hattı',
+      'Cihaz içi sesli döküm arama ve zamanlanmış mesaj',
+      'Özel takma ad davet bağlantısı ve öncelikli TURN',
     ],
   },
   {
     id: 'teams',
     name: 'Vault Teams',
-    badge: 'EN POPÜLER · B2B',
+    audience: 'Kurumsal · B2B',
     priceTr: '290 TL',
     priceUsd: '$9.90',
     period: '/ kullanıcı / ay',
-    desc: 'KVKK & GDPR uyumlu hukuk büroları, klinikler, finans ve Ar-Ge ekipleri için.',
+    desc: 'KVKK ve GDPR uyumlu hukuk büroları, klinikler, finans ve Ar-Ge ekipleri.',
     highlight: true,
     cta: 'Ekibini Kur',
     href: LIVE_APP_URL,
     perks: [
-      'Merkezi Yönetim Paneli (koltuk + anında oturum iptali)',
-      'Zorunlu Android FLAG_SECURE & şirket filigranı',
-      'Müvekkil/Hasta için kurulumsuz tek kullanımlık misafir odası',
-      'KVKK / GDPR metadata denetim günlüğü & JSON rapor',
+      'Merkezi yönetim paneli (koltuk ve anında oturum iptali)',
+      'Zorunlu Android FLAG_SECURE ve kurumsal filigran',
+      'Müvekkil/hasta için kurulumsuz tek kullanımlık misafir odası',
+      'KVKK / GDPR metadata denetim günlüğü ve JSON dışa aktarım',
     ],
   },
   {
     id: 'sovereign',
     name: 'Sovereign',
-    badge: 'ON-PREMISE · KURUM',
+    audience: 'On-Premise',
     priceTr: 'Özel Lisans',
     priceUsd: '$15K+/yıl',
     period: '/ kurum',
-    desc: 'Savunma, banka, holding ve kamu kurumları için tamamen kapalı devre sunucu.',
+    desc: 'Savunma, banka ve kamu kurumları için kendi altyapınızda kapalı devre kurulum.',
     highlight: false,
-    cta: 'Docker Stack İncele',
+    cta: 'Docker Paketini İncele',
     href: `${GITHUB_REPO_URL}/blob/main/docker-compose.sovereign.yml`,
     perks: [
-      'Tek komut Docker Compose / Kubernetes kurulum',
-      'Kendi PostgreSQL 16 + Redis 7 + 50K+ WS + coturn TURN',
-      'Tam veri egemenliği: tek byte kurum dışına çıkmaz',
-      'Özel SLA, kurumsal SSO ve güvenlik danışmanlığı',
+      'Tek komut Docker Compose / Kubernetes dağıtımı',
+      'Kendi PostgreSQL 16, Redis 7, 50K+ WS ve coturn TURN',
+      'Tam veri egemenliği: tek bayt kurum dışına çıkmaz',
+      'Kurumsal SSO, özel SLA ve güvenlik danışmanlığı',
     ],
   },
 ];
@@ -91,7 +88,7 @@ const COMPARE_ROWS: Array<{
   slack: Cell;
 }> = [
   {
-    feature: 'Gerçek Post-Kuantum KEM (ML-KEM-768) + Grup E2EE',
+    feature: 'Post-kuantum KEM (ML-KEM-768) + grup E2EE',
     quantro: 'Standart',
     whatsapp: 'partial',
     telegram: 'no',
@@ -99,7 +96,7 @@ const COMPARE_ROWS: Array<{
     slack: 'no',
   },
   {
-    feature: 'Kurulumsuz, Numarasız Tek Kullanımlık Müvekkil/Misafir Odası',
+    feature: 'Kurulumsuz, numarasız tek kullanımlık misafir odası',
     quantro: '1 Tık Web',
     whatsapp: 'no',
     telegram: 'no',
@@ -107,7 +104,7 @@ const COMPARE_ROWS: Array<{
     slack: 'no',
   },
   {
-    feature: 'Zorunlu Ekran Görüntüsü Engeli (FLAG_SECURE) + Adli Filigran',
+    feature: 'Zorunlu ekran görüntüsü engeli (FLAG_SECURE) + filigran',
     quantro: 'Oda & Kurum',
     whatsapp: 'no',
     telegram: 'no',
@@ -115,7 +112,7 @@ const COMPARE_ROWS: Array<{
     slack: 'no',
   },
   {
-    feature: 'Çalışma Alanları + Sohbet İçi Şifreli Görev Kartları + Sesli Arama',
+    feature: 'Çalışma alanları + sohbet içi E2EE görev kartları + sesli arama',
     quantro: 'Dahili E2EE',
     whatsapp: 'no',
     telegram: 'partial',
@@ -123,7 +120,7 @@ const COMPARE_ROWS: Array<{
     slack: 'partial',
   },
   {
-    feature: 'Tek Komut Kurum İçi (On-Premise Docker) + KVKK Denetim Paneli',
+    feature: 'Tek komut kurum içi (On-Premise Docker) + KVKK denetim paneli',
     quantro: 'Tam Egemen',
     whatsapp: 'no',
     telegram: 'no',
@@ -135,87 +132,76 @@ const COMPARE_ROWS: Array<{
 function StatusIcon({ state }: { state: Cell }) {
   if (state === 'yes') {
     return (
-      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
-        <Check className="h-3.5 w-3.5" />
+      <span className="inline-flex items-center justify-center text-emerald-400" aria-label="Var">
+        <Check className="h-4 w-4" />
       </span>
     );
   }
   if (state === 'partial') {
     return (
-      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-500/15 text-amber-300">
-        <Minus className="h-3.5 w-3.5" />
+      <span className="inline-flex items-center justify-center text-zinc-400" aria-label="Kısmi">
+        <Minus className="h-4 w-4" />
       </span>
     );
   }
   return (
-    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-rose-500/15 text-rose-400">
-      <X className="h-3.5 w-3.5" />
+    <span className="inline-flex items-center justify-center text-zinc-600" aria-label="Yok">
+      <X className="h-4 w-4" />
     </span>
   );
 }
 
 export function PricingSection() {
   return (
-    <section id="fiyatlandirma" className="relative py-20 sm:py-28">
+    <section id="fiyatlandirma" className="border-b border-white/[0.08] py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#5b8cff]/30 bg-[#5b8cff]/10 px-3.5 py-1 font-mono text-[11px] text-[#8cb4ff]">
-            <Crown className="h-3.5 w-3.5" /> ŞEFFAF LİSANSLAMA &amp; KURUMSAL EGEMENLİK
-          </div>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
-            Bireysel İçin Ücretsiz, Kurumlar İçin Egemen Kasa
+        <div className="max-w-2xl">
+          <div className="font-mono text-xs text-zinc-500">03 / PLANLAR &amp; KARŞILAŞTIRMA</div>
+          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
+            Bireysel kullanıcıya ücretsiz. Ekipler ve kurumlar için şeffaf lisans.
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Temel ML-KEM-768 uçtan uca şifreleme herkese ücretsizdir. Hukuk, sağlık, finans ve
-            Ar-Ge ekipleri için merkezi yönetim, zorunlu ekran kalkanı ve kurum içi Docker paketi.
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+            Quantro veri satmaz ve reklam göstermez. Sürdürülebilir gelir modeli Pro kapasite
+            paketleri, Vault Teams koltuk lisansı ve Sovereign kurum içi dağıtımından gelir.
           </p>
         </div>
 
-        {/* 4-Tier Plan Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {/* 4-Column Pricing Table */}
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {PLANS.map((plan) => (
-            <motion.div
+            <div
               key={plan.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.4 }}
-              className={`relative flex flex-col justify-between overflow-hidden rounded-3xl border p-6 ${
+              className={`flex flex-col justify-between rounded-xl border p-6 ${
                 plan.highlight
-                  ? 'border-[#5b8cff]/50 bg-[#0d1426]/95 shadow-[0_24px_60px_-24px_rgba(91,140,255,0.45)]'
-                  : 'border-white/[0.08] bg-[#0a0c12]/90'
+                  ? 'border-[#3b82f6]/60 bg-[#121621]'
+                  : 'border-white/[0.08] bg-[#111114]'
               }`}
             >
-              {plan.highlight ? (
-                <BorderBeam size={180} duration={9} colorFrom="#5b8cff" colorTo="#34d399" />
-              ) : (
-                <GlowingEffect spread={40} proximity={70} borderWidth={1.4} />
-              )}
-
-              <div className="relative z-10">
+              <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-[#8cb4ff]">
-                    {plan.badge}
-                  </span>
-                  {plan.id === 'teams' && <Building2 className="h-4 w-4 text-emerald-400" />}
-                  {plan.id === 'sovereign' && <Server className="h-4 w-4 text-[#a79bff]" />}
-                  {plan.id === 'pro' && <Sparkles className="h-4 w-4 text-amber-300" />}
-                  {plan.id === 'free' && <ShieldCheck className="h-4 w-4 text-emerald-400" />}
+                  <span className="font-mono text-[11px] text-zinc-400">{plan.audience}</span>
+                  {plan.highlight && (
+                    <span className="rounded bg-[#2563eb]/20 px-2 py-0.5 font-mono text-[10px] font-medium text-blue-300">
+                      Önerilen
+                    </span>
+                  )}
                 </div>
 
-                <h3 className="mt-4 text-lg font-bold text-white">{plan.name}</h3>
-                <div className="mt-2 flex items-baseline gap-1.5">
-                  <span className="text-3xl font-bold tracking-tight text-white">
+                <h3 className="mt-3 text-lg font-semibold text-white">{plan.name}</h3>
+
+                <div className="mt-4 flex items-baseline gap-1.5">
+                  <span className="text-2xl font-semibold tracking-tight text-white">
                     {plan.priceTr}
                   </span>
-                  <span className="text-xs text-slate-400">{plan.period}</span>
+                  <span className="font-mono text-xs text-zinc-500">{plan.period}</span>
                 </div>
-                <div className="mt-0.5 font-mono text-[11px] text-slate-500">
-                  Global: {plan.priceUsd} {plan.period}
+                <div className="mt-0.5 font-mono text-[11px] text-zinc-500">
+                  Global: {plan.priceUsd}
                 </div>
-                <p className="mt-3 text-xs leading-relaxed text-slate-400">{plan.desc}</p>
 
-                <ul className="mt-5 space-y-2.5 text-xs text-slate-200">
+                <p className="mt-3 text-xs leading-relaxed text-zinc-400">{plan.desc}</p>
+
+                <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-4 text-xs text-zinc-300">
                   {plan.perks.map((perk) => (
                     <li key={perk} className="flex items-start gap-2">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
@@ -229,48 +215,41 @@ export function PricingSection() {
                 href={plan.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`relative z-10 mt-6 inline-flex w-full items-center justify-center rounded-2xl px-4 py-3 text-xs font-semibold transition-all ${
+                className={`mt-6 inline-flex w-full items-center justify-center rounded-lg px-4 py-2.5 text-xs font-semibold transition-colors ${
                   plan.highlight
-                    ? 'bg-[#5b8cff] text-white hover:bg-[#749eff]'
-                    : 'border border-white/12 bg-white/[0.04] text-white hover:bg-white/[0.1]'
+                    ? 'bg-[#2563eb] text-white hover:bg-[#1d4ed8]'
+                    : 'border border-white/12 bg-white/[0.03] text-zinc-100 hover:bg-white/[0.08]'
                 }`}
               >
                 {plan.cta}
               </a>
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        {/* Category-of-One Comparison Matrix */}
-        <div className="mt-14 overflow-hidden rounded-3xl border border-white/[0.08] bg-[#090b10]/95">
-          <div className="border-b border-white/[0.07] px-6 py-4">
-            <div className="font-mono text-[11px] text-emerald-400">
-              NEDEN QUANTRO MESSENGER v24.0?
-            </div>
-            <h3 className="mt-1 text-lg font-bold text-white">
-              Muadilleriyle Birebir Mimari Karşılaştırma
-            </h3>
+        {/* Clean Architectural Comparison Matrix */}
+        <div className="mt-10 overflow-hidden rounded-xl border border-white/[0.08] bg-[#111114]">
+          <div className="border-b border-white/[0.08] px-5 py-3.5">
+            <h3 className="text-sm font-semibold text-white">Mimari Karşılaştırma</h3>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] text-left text-xs">
+            <table className="w-full min-w-[660px] text-left text-xs">
               <thead>
-                <tr className="border-b border-white/[0.07] font-mono text-[11px] text-slate-400">
-                  <th className="px-6 py-3.5">KRİTİK YETENEK</th>
-                  <th className="px-4 py-3.5 text-center text-[#8cb4ff]">QUANTRO v24</th>
-                  <th className="px-4 py-3.5 text-center">WHATSAPP</th>
-                  <th className="px-4 py-3.5 text-center">TELEGRAM</th>
-                  <th className="px-4 py-3.5 text-center">SIGNAL</th>
-                  <th className="px-4 py-3.5 text-center">SLACK / TEAMS</th>
+                <tr className="border-b border-white/[0.08] font-mono text-[11px] text-zinc-500">
+                  <th className="px-5 py-3 font-medium">YETENEK</th>
+                  <th className="px-4 py-3 text-center font-medium text-white">QUANTRO v24</th>
+                  <th className="px-4 py-3 text-center font-medium">WHATSAPP</th>
+                  <th className="px-4 py-3 text-center font-medium">TELEGRAM</th>
+                  <th className="px-4 py-3 text-center font-medium">SIGNAL</th>
+                  <th className="px-4 py-3 text-center font-medium">SLACK / TEAMS</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.06]">
                 {COMPARE_ROWS.map((row) => (
                   <tr key={row.feature} className="hover:bg-white/[0.02]">
-                    <td className="px-6 py-3.5 font-medium text-slate-200">{row.feature}</td>
-                    <td className="px-4 py-3.5 text-center">
-                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-emerald-300">
-                        <Check className="h-3 w-3" /> {row.quantro}
-                      </span>
+                    <td className="px-5 py-3.5 text-zinc-200">{row.feature}</td>
+                    <td className="px-4 py-3.5 text-center font-mono text-[11px] font-medium text-emerald-400">
+                      {row.quantro}
                     </td>
                     <td className="px-4 py-3.5 text-center">
                       <StatusIcon state={row.whatsapp} />

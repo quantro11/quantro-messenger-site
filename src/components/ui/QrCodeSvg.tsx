@@ -4,7 +4,7 @@ import { cn } from '../../lib/utils';
 
 export function QrCodeSvg({
   value,
-  size = 168,
+  size = 156,
   className,
 }: {
   value: string;
@@ -21,7 +21,7 @@ export function QrCodeSvg({
       margin: 1,
       errorCorrectionLevel: 'M',
       color: {
-        dark: '#0a0b0e',
+        dark: '#09090b',
         light: '#ffffff',
       },
     })
@@ -39,7 +39,7 @@ export function QrCodeSvg({
   return (
     <div
       className={cn(
-        'inline-flex items-center justify-center overflow-hidden rounded-2xl bg-white p-2.5 shadow-[0_12px_36px_-10px_rgba(91,140,255,0.45)] ring-1 ring-white/20',
+        'inline-flex items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-white p-2.5',
         className,
       )}
       style={{ width: size + 20, height: size + 20 }}

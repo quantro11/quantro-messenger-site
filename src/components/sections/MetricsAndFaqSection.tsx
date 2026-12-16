@@ -1,31 +1,28 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, Download, Github, Shield } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Download, Github } from 'lucide-react';
 import { GITHUB_REPO_URL, LIVE_APP_URL, type ReleaseManifest } from '../../lib/release';
-import { NumberTicker } from '../ui/NumberTicker';
 import { QuantroLogo } from '../ui/QuantroLogo';
-import { ShimmerButton } from '../ui/ShimmerButton';
 
 const FAQ_ITEMS = [
   {
     q: 'Quantro Messenger mesajlarımı sunucu okuyabilir mi?',
-    a: 'Hayır. Tüm metinler, yanıtlar, anketler ve 50 MB\'a kadar dosya ekleri cihazınızda RSA-OAEP-4096 + ECDH Double Ratchet + AES-256-GCM (QRSA1) ile şifrelenir. Sunucu yalnızca şifreli zarfı iletir ve saklar.',
+    a: 'Hayır. Tüm metinler, yanıtlar, görev kartları ve 50 MB\'a kadar dosya ekleri cihazınızda NIST FIPS 203 ML-KEM-768 + RSA-OAEP-4096 + ECDH Double Ratchet + AES-256-GCM ile şifrelenir. Sunucu yalnızca şifreli zarfları taşır ve saklar.',
   },
   {
-    q: 'Android APK paketinin güvenliğini nasıl doğrulayabilirim?',
-    a: 'İndirme bölümündeki APK paketi APK Signature Scheme v2 + v3 ile imzalanmıştır. Ayrıca hem tanıtım sitesi hem uygulama içi güncelleyici, dosya indirilmeden hemen önce Web Crypto / Android MessageDigest ile SHA-256 bütünlük doğrulaması yapar.',
+    q: 'Android APK paketinin bütünlüğünü nasıl doğrulayabilirim?',
+    a: 'Dağıtılan APK paketi APK Signature Scheme v2 + v3 ile imzalanmıştır. Ayrıca indirme sırasında tarayıcı SHA-256 özetini otomatik kontrol eder; isterseniz özet değerini elle de karşılaştırabilirsiniz.',
   },
   {
-    q: 'Uygulama içi güncelleme bölümü nasıl çalışır?',
-    a: 'Uygulama açılışında yeni sürüm olup olmadığını arka planda denetler ve üst şeritte bildirir. İstediğiniz zaman Ayarlar → Uygulama güncellemeleri ekranından "Güncellemeleri Denetle" ve "APK İndir ve Güncelle" butonlarıyla en son sürümü doğrudan uygulama içinden indirip kurabilirsiniz.',
+    q: 'Her güncellemede yeniden APK indirmem gerekir mi?',
+    a: 'Hayır. APK\'yı bir kez kurmanız yeterlidir. Sonraki güncellemeler Ayarlar → Uygulama güncellemeleri üzerinden uygulama içi OTA ile önbellek yenilenerek uygulanır.',
   },
   {
-    q: 'iPhone veya masaüstünde nasıl kullanabilirim?',
-    a: 'Quantro Messenger sıfır harici bağımlılıklı tam kapsamlı bir PWA uygulamasıdır. Safari, Chrome veya Edge üzerinden quantro-messenger.vercel.app adresini açıp "Ana Ekrana Ekle / Yükle" diyerek yerel uygulama gibi kullanabilirsiniz.',
+    q: 'iPhone veya masaüstünde nasıl kullanılır?',
+    a: 'Quantro Messenger harici CDN kullanmayan tam bir PWA uygulamasıdır. Safari, Chrome veya Edge üzerinden quantro-messenger.vercel.app adresini açıp "Ana Ekrana Ekle / Yükle" seçeneğiyle kurabilirsiniz.',
   },
   {
-    q: 'KVKK ve veri silme haklarım nasıl korunuyor?',
-    a: 'Uygulama 6698 sayılı KVKK Madde 11 ile tam uyumludur. Hesap ayarlarından tüm verilerinizi JSON olarak dışa aktarabilir, diğer tüm aktif oturumları anında sonlandırabilir veya hesabınızı kalıcı olarak silebilirsiniz.',
+    q: 'Kurum içi (On-Premise) kurulum ve KVKK uyumluluğu nasıl sağlanıyor?',
+    a: 'Depoda yer alan docker-compose.sovereign.yml ile PostgreSQL 16, Redis 7, 50K+ WebSocket Gateway ve coturn TURN kendi sunucunuzda ayağa kalkar. Yönetim panelinden oturum iptali ve 6698 sayılı KVKK uyumlu JSON denetim raporu alınabilir.',
   },
 ];
 
@@ -40,140 +37,108 @@ export function MetricsAndFaqSection({
 
   return (
     <>
-      {/* Animated KPI Metrics Strip */}
-      <section className="border-y border-white/[0.06] bg-[#07090e] py-16">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-5">
-          {[
-            { value: 4096, suffix: '-bit', label: 'RSA-OAEP Anahtar' },
-            { value: 256, suffix: '-bit', label: 'AES-GCM + AAD' },
-            { value: 1800, suffix: '+', label: 'Çevrimdışı Emoji' },
-            { value: 95, suffix: '+', label: 'Güvenlik & Birim Testi' },
-            { value: 0, suffix: '', label: 'Harici CDN / Sızıntı' },
-          ].map((kpi) => (
-            <div key={kpi.label} className="text-center">
-              <div className="bg-gradient-to-b from-white to-slate-400 bg-clip-text font-mono text-3xl font-bold tracking-tight text-transparent sm:text-4xl">
-                <NumberTicker value={kpi.value} suffix={kpi.suffix} />
-              </div>
-              <div className="mt-1.5 text-xs font-medium text-slate-400">{kpi.label}</div>
+      {/* FAQ */}
+      <section id="sss" className="border-b border-white/[0.08] py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.4fr]">
+            <div>
+              <div className="font-mono text-xs text-zinc-500">05 / SSS</div>
+              <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
+                Sık sorulan sorular.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                Kriptografi, Android APK doğrulaması, OTA güncellemeleri ve kurum içi dağıtım
+                hakkında teknik yanıtlar.
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
 
-      {/* FAQ Accordion */}
-      <section id="sss" className="py-20 sm:py-28">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Sık Sorulan Sorular
-            </h2>
-            <p className="mt-3 text-sm text-slate-400">
-              Kuantum şifreleme, Android APK kurulumu ve uygulama içi güncellemeler hakkında merak
-              edilenler.
-            </p>
-          </div>
-
-          <div className="mt-10 space-y-3">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openIdx === idx;
-              return (
-                <div
-                  key={item.q}
-                  className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0c11]/90 transition-colors hover:border-white/[0.15]"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenIdx(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
-                  >
-                    <span className="text-sm font-semibold text-white sm:text-[15px]">
-                      {item.q}
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#749eff]' : ''
-                      }`}
-                    />
-                  </button>
-                  <AnimatePresence initial={false}>
+            <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openIdx === idx;
+                return (
+                  <div key={item.q}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenIdx(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left"
+                    >
+                      <span className="text-sm font-medium text-white sm:text-[15px]">
+                        {item.q}
+                      </span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-150 ${
+                          isOpen ? 'rotate-180 text-white' : ''
+                        }`}
+                      />
+                    </button>
                     {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.22 }}
-                      >
-                        <div className="border-t border-white/[0.06] px-5 pt-3 pb-4 text-sm leading-relaxed text-slate-400">
-                          {item.a}
-                        </div>
-                      </motion.div>
+                      <div className="pb-4 text-sm leading-relaxed text-zinc-400">{item.a}</div>
                     )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Final CTA Banner */}
-      <section className="px-4 pb-20 sm:px-6">
-        <div className="obsidian-card relative mx-auto max-w-5xl overflow-hidden rounded-[30px] px-6 py-12 text-center sm:px-12 sm:py-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(91,140,255,0.28),transparent_70%)] blur-3xl"
-          />
-          <div className="relative z-10">
-            <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 font-mono text-[11px] text-slate-300">
-              <Shield className="h-3.5 w-3.5 text-emerald-400" />
-              Sıfır Reklam · Sıfır İzleyici · MIT Açık Mimari
-            </div>
-            <h2 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Kuantum Korumalı İletişime Şimdi Geçin
+      {/* Understated Final Action Band */}
+      <section className="border-b border-white/[0.08] bg-[#0e0e11] py-16">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center">
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+              Quantro Messenger&apos;ı hemen deneyin.
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
-              Android APK&apos;yı saniyeler içinde indirin veya web uygulamasını doğrudan tarayıcınızdan
-              başlatın.
+            <p className="mt-1.5 text-sm text-zinc-400">
+              İmzalı Android APK (v{manifest.latest_version}) veya tarayıcı üzerinden kurulumsuz
+              erişim.
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-              <ShimmerButton onClick={onQuickDownload} className="px-7 py-3.5 text-[15px]">
-                <Download className="h-4 w-4 text-[#9ec0ff]" />
-                <span>Android APK İndir (v{manifest.latest_version})</span>
-              </ShimmerButton>
-              <a
-                href={LIVE_APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/[0.09]"
-              >
-                <span>Web Uygulamasını Aç</span>
-                <ArrowUpRight className="h-4 w-4 text-slate-400" />
-              </a>
-            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={onQuickDownload}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
+            >
+              <Download className="h-4 w-4" />
+              <span>Android APK İndir</span>
+            </button>
+            <a
+              href={LIVE_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/14 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-zinc-100 transition-colors hover:bg-white/[0.07]"
+            >
+              <span>Web&apos;de Aç</span>
+              <ArrowUpRight className="h-4 w-4 text-zinc-400" />
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-white/[0.07] bg-[#040507] py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6">
-          <div className="flex items-center gap-3">
-            <QuantroLogo className="h-8 w-8" />
+      {/* Honest Minimal Footer */}
+      <footer className="py-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <QuantroLogo className="h-7 w-7" />
             <div>
               <div className="text-sm font-semibold text-white">Quantro Messenger</div>
-              <div className="font-mono text-[11px] text-slate-500">
-                v{manifest.latest_version} · Zero-Trust Quantum RSA Suite
+              <div className="font-mono text-[11px] text-zinc-500">
+                v{manifest.latest_version} · MIT Lisansı
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-5 text-xs text-zinc-400">
             <a href="#mimari" className="hover:text-white">
-              Kuantum Mimari
+              Güvenlik
             </a>
             <a href="#ozellikler" className="hover:text-white">
               Özellikler
+            </a>
+            <a href="#fiyatlandirma" className="hover:text-white">
+              Planlar
             </a>
             <a href="#apk-indir" className="hover:text-white">
               APK İndir
@@ -184,7 +149,7 @@ export function MetricsAndFaqSection({
               rel="noopener noreferrer"
               className="hover:text-white"
             >
-              Canlı Uygulama
+              Web Uygulaması
             </a>
             <a
               href={GITHUB_REPO_URL}
@@ -195,11 +160,6 @@ export function MetricsAndFaqSection({
               <Github className="h-3.5 w-3.5" />
               GitHub
             </a>
-          </div>
-
-          <div className="flex items-center gap-2 font-mono text-[11px] text-emerald-400">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Tüm Sistemler Aktif
           </div>
         </div>
       </footer>
