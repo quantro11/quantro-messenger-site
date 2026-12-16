@@ -97,10 +97,10 @@ export function BentoFeaturesSection() {
           {/* Card 2 — 2 cols */}
           <BentoCard
             className="md:col-span-2"
-            badge="ZERO-LEAK"
+            badge="FLAG_SECURE · ANONİM DAVET"
             icon={<ShieldCheck className="h-5 w-5 text-emerald-400" />}
-            title="Zero-Trust BFF & Sıkı CSP"
-            description="Tarayıcıda sıfır veritabanı anahtarı, sıfır harici CDN. AES-256-GCM şifreli HttpOnly oturum çerezi ve sunucu tarafı oturum iptali."
+            title="Kalkanlı Gizli Odalar & Numarasız Davet Linkleri"
+            description="Android FLAG_SECURE ekran görüntüsü engeli, dinamik filigran, 30 sn pano temizleme ve telefon numarası paylaşmadan AES-256-GCM şifreli tek kullanımlık davet linkleri."
           >
             <div className="space-y-1.5 rounded-2xl border border-white/[0.07] bg-black/40 p-3 font-mono text-[11px]">
               <div className="flex items-center justify-between text-slate-300">
@@ -167,10 +167,10 @@ export function BentoFeaturesSection() {
           {/* Card 5 — 2 cols */}
           <BentoCard
             className="md:col-span-2"
-            badge="STICKER · /KOMUT · ODAK"
+            badge="İŞ · AİLE · GÖREV · ARAMA"
             icon={<Smile className="h-5 w-5 text-amber-300" />}
-            title="WhatsApp Sticker Aktarımı & Zamanlanmış Mesajlar"
-            description="WhatsApp .webp ve .wastickers paketlerini doğrudan içe aktarın, tam ekran profil fotoğrafı inceleyin, zamanlanmış E2EE mesajlar ve /komut şablonları kullanın."
+            title="Çalışma Alanları, E2EE Görevler & Sesli Döküm Arama"
+            description="İş/Aile/Kişisel alan profilleri, sohbet içi şifreli görev kartları, cihaz içi küresel metin/sesli döküm arama, WhatsApp sticker aktarımı ve zamanlanmış mesajlar."
           >
             <div className="flex flex-wrap gap-1.5">
               {['🔒', '⚛️', '🇹🇷', '🛡️', '🚀', '✨', '❤️‍🔥'].map((em) => (
@@ -190,7 +190,7 @@ export function BentoFeaturesSection() {
           {/* Card 6 — Full 6 cols highlighting the new In-App Update Engine */}
           <BentoCard
             className="md:col-span-6"
-            badge="YENİ · v22.0.0 OTA"
+            badge="YENİ · v23.0.0 OTA"
             icon={<RefreshCw className="h-5 w-5 text-emerald-400" />}
             title="APK Gerektirmeyen Uygulama İçi OTA Güncelleme & Otomatik CI Senkronu"
             description="Yeni bir güncelleme çıktığında her defasında yeni APK indirmeye son: Ayarlar → Uygulama güncellemeleri üzerinden tek dokunuşla OTA olarak uygulama içinden güncelleyin. Tanıtım sitesi ve indirme bağlantıları da CI/CD ile otomatik senkronize kalır."

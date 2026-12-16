@@ -44,31 +44,44 @@ export const LIVE_UPDATES_API = `${LIVE_APP_URL}/api/updates`;
 export const GITHUB_REPO_URL = 'https://github.com/quantro11/Quantro-Messenger';
 
 export const FALLBACK_MANIFEST: ReleaseManifest = {
-  latest_version: '22.0.0',
-  version_code: 22000,
-  release_date: '2026-12-15',
+  latest_version: '23.0.0',
+  version_code: 23000,
+  release_date: '2026-12-16',
   channel: 'stable',
   github_release_url: `${GITHUB_REPO_URL}/releases`,
   ota: {
-    version: '22.0.0',
-    build_id: 'v22.0.0',
+    version: '23.0.0',
+    build_id: 'v23.0.0',
     requires_apk_update: false,
   },
   apk: {
-    filename: 'quantro-messenger-v22.0.0.apk',
-    url: '/downloads/quantro-messenger-v22.0.0.apk',
+    filename: 'quantro-messenger-v23.0.0.apk',
+    url: '/downloads/quantro-messenger-v23.0.0.apk',
     latest_url: '/downloads/quantro-messenger-latest.apk',
-    absolute_url: `${LIVE_APP_URL}/downloads/quantro-messenger-v22.0.0.apk`,
+    absolute_url: `${LIVE_APP_URL}/downloads/quantro-messenger-v23.0.0.apk`,
     absolute_latest_url: `${LIVE_APP_URL}/downloads/quantro-messenger-latest.apk`,
     package_id: 'com.quantro.messenger',
     size_bytes: 54081,
     size_label: '52.8 KB',
-    sha256: 'e8609b57d4939e301d513ea9fafe7ad9870fc24e4a5fedfbfff836f1c98a30d1',
+    sha256: 'f9c70e2766f1102f09ff4262080f6156fe6a2ff911b2b4214331263d4a6b9b8b',
     min_android: 'Android 8.0+ (API 26)',
     target_android: 'Android 14 (API 34)',
     signed_schemes: ['APK Signature v2', 'APK Signature v3'],
   },
   releases: [
+    {
+      version: '23.0.0',
+      version_code: 23000,
+      date: '2026-12-16',
+      title: 'WhatsApp Ötesi Katma Değer Paketi: Çalışma Alanları, E2EE Görevler, Kalkanlı Odalar & Anonim Davetler',
+      highlights: [
+        'Çoklu Çalışma Alanı (Tümü · İş · Aile · Kişisel) ve alan bazlı tek dokunuşlu bildirim susturma',
+        'Sohbet içi şifreli E2EE Görev / Karar Kartları: canlı ilerleme, sorumlu, son tarih ve karşılıklı anlık onay',
+        'Cihaz içi küresel E2EE & sesli mesaj dökümü tam metin arama (Ctrl+Shift+F) + sesli mesaj özeti',
+        'Telefon numarası paylaşmadan AES-256-GCM şifreli tek kullanımlık / süreli anonim davet linkleri ve QR kodu',
+        'Kalkanlı Gizli Oda: Android FLAG_SECURE ekran görüntüsü/kayıt engeli, dinamik filigran ve 30 sn pano temizleme',
+      ],
+    },
     {
       version: '22.0.0',
       version_code: 22000,
