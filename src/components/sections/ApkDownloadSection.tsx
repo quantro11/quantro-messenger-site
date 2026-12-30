@@ -64,11 +64,11 @@ export function ApkDownloadSection({ manifest }: { manifest: ReleaseManifest }) 
           <div className="max-w-2xl">
             <div className="font-mono text-xs text-zinc-500">04 / İNDİRME &amp; GÜNCELLEME</div>
             <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
-              Quantro Messenger&apos;ı indirin.
+              Quantro Messenger paket bilgileri.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              İmzalı Android APK paketini bir kez kurun; sonraki sürümler yeni APK indirmeden
-              uygulama içi OTA üzerinden güncellenir.
+              Android sürüm bilgileri aşağıdadır. Bu paket bilgileri bağımsız güvenlik doğrulaması
+              değildir; inceleme tamamlanmadan hassas veya kişisel bilgiler için kullanmayın.
             </p>
           </div>
           <div className="font-mono text-xs text-zinc-400">
@@ -108,7 +108,7 @@ export function ApkDownloadSection({ manifest }: { manifest: ReleaseManifest }) 
             </div>
 
             <span className="font-mono text-[11px] text-zinc-500">
-              {manifest.sync_source === 'live' ? 'Canlı /api/updates senkronu' : 'Doğrulanmış paket'}
+              {manifest.sync_source === 'live' ? 'Canlı sürüm bilgisi' : manifest.sync_source === 'local' ? 'Yerel paket bilgisi' : 'Yedek sürüm bilgisi'}
             </span>
           </div>
 
@@ -120,10 +120,10 @@ export function ApkDownloadSection({ manifest }: { manifest: ReleaseManifest }) 
                     Android APK — v{manifest.latest_version}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                    APK Signature v2 + v3 ile imzalıdır. İndirme sırasında tarayıcı SHA-256
-                    bütünlüğünü otomatik doğrular. Kurulum sonrası yeni sürümler{' '}
+                    APK imzası yayın bilgilerinde bildirilir. SHA-256 özet bilgisi imza veya güvenlik
+                    denetimi yerine geçmez. Kurulum sonrası güncelleme menüsü olarak{' '}
                     <span className="text-zinc-200">Ayarlar → Uygulama güncellemeleri</span>{' '}
-                    menüsünden OTA olarak yüklenir.
+                    bildirilir; güncelleme kullanılabilirliği bağımsız olarak doğrulanmadı.
                   </p>
 
                   {/* Metadata Grid */}
@@ -163,7 +163,7 @@ export function ApkDownloadSection({ manifest }: { manifest: ReleaseManifest }) 
                       className="inline-flex items-center gap-1.5 rounded-lg border border-white/14 bg-white/[0.03] px-4 py-3 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/[0.07]"
                     >
                       <FileCheck2 className="h-4 w-4 text-zinc-400" />
-                      <span>Doğrudan Bağlantı</span>
+                      <span>Doğrudan Bağlantı (özet kontrolü yok)</span>
                     </a>
                   </div>
 
