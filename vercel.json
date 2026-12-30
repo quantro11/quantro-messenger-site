@@ -12,5 +12,6 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
     }
-  ]
+  ],
+  "git": { "deploymentEnabled": { "review-20261230-benign": false } }
 }
