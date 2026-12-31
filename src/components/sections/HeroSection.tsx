@@ -94,7 +94,7 @@ export function HeroSection({
             <div className="bg-[#111114] p-4">
               <dt className="text-[10.5px] tracking-wider text-zinc-500 uppercase">Güncelleme</dt>
               <dd className="mt-1.5 text-sm font-medium text-white">Uygulama İçi OTA</dd>
-              <dd className="mt-0.5 text-[11px] text-zinc-400">SHA-256 imzalı APK</dd>
+              <dd className="mt-0.5 text-[11px] text-zinc-400">SHA-256 bütünlük referansı</dd>
             </div>
           </dl>
         </div>
@@ -433,7 +433,7 @@ export function HeroSection({
                       </p>
                       <p>
                         <strong className="text-white">3. İmzalı ilk kurulum:</strong> APK
-                        paketleri SHA-256 doğrulaması ve APK Signature v2/v3 ile dağıtılır.
+                        paketleri sürüm referansındaki SHA-256 değeriyle karşılaştırılır; APK imzası ayrı bir kontroldür.
                       </p>
                     </div>
 
@@ -449,7 +449,7 @@ export function HeroSection({
                 </div>
 
                 <div className="font-mono text-[11px] text-zinc-500">
-                  {manifest.apk.package_id} · APK Signature v2 + v3 · {manifest.apk.min_android}
+                  {manifest.apk.package_id} · Bildirilen imza: {manifest.apk.signed_schemes?.join(" / ") || "belirtilmemiş"} · {manifest.apk.min_android}
                 </div>
               </div>
             )}

@@ -6,10 +6,12 @@ export function QrCodeSvg({
   value,
   size = 156,
   className,
+  ariaLabel = 'QR kodu',
 }: {
   value: string;
   size?: number;
   className?: string;
+  ariaLabel?: string;
 }) {
   const [svgMarkup, setSvgMarkup] = useState<string>('');
 
@@ -43,7 +45,8 @@ export function QrCodeSvg({
         className,
       )}
       style={{ width: size + 20, height: size + 20 }}
-      aria-label="Android APK indirme QR kodu"
+      role="img"
+      aria-label={ariaLabel}
       dangerouslySetInnerHTML={{ __html: svgMarkup }}
     />
   );

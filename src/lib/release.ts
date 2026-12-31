@@ -1,3 +1,5 @@
+import { assertApkExpectation, requireSha256, verifyApkBytes } from './apk-integrity.ts';
+
 export interface ApkInfo {
   filename: string;
   url: string;
@@ -144,25 +146,38 @@ export const FALLBACK_MANIFEST: ReleaseManifest = {
   sync_source: 'fallback',
 };
 
-export function resolveApkDownloadUrl(manifest: ReleaseManifest): string {
-  const filename = manifest.apk.filename || `quantro-messenger-v${manifest.latest_version}.apk`;
-  // Live API source always points directly to the latest auto-deployed Quantro Messenger APK
-  if (manifest.sync_source === 'live') {
-    if (manifest.apk.absolute_url?.startsWith('https://')) {
-      return manifest.apk.absolute_url;
-    }
-    return `${LIVE_APP_URL}/downloads/${filename}`;
+function assertReleaseApk(manifest: ReleaseManifest) {
+  const expected = assertApkExpectation(manifest.apk);
+  if (!/^\d+\.\d+\.\d+$/.test(manifest.latest_version) ||
+      expected.filename !== `quantro-messenger-v${manifest.latest_version}.apk` ||
+      manifest.apk.package_id !== 'com.quantro.messenger') {
+    throw new Error('APK dosya adı, paket kimliği ve sürüm bilgisi birbiriyle uyuşmuyor.');
   }
-  return `./downloads/${filename}`;
+  return expected;
 }
 
-export function resolveAbsoluteApkUrl(manifest: ReleaseManifest): string {
-  const direct = resolveApkDownloadUrl(manifest);
-  if (direct.startsWith('http://') || direct.startsWith('https://')) return direct;
-  if (typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
-    return new URL(direct, window.location.href).toString();
+export function resolveApkDownloadUrl(manifest: ReleaseManifest): string {
+  const expected = assertReleaseApk(manifest);
+  if (manifest.sync_source === 'live') {
+    const official = `${LIVE_APP_URL}/downloads/${expected.filename}`;
+    // Do not redirect a download to an arbitrary origin from a remote manifest.
+    if (manifest.apk.absolute_url && manifest.apk.absolute_url !== official) {
+      throw new Error('Canlı APK adresi beklenen resmi sürüm yoluyla uyuşmuyor.');
+    }
+    return official;
   }
-  return `${LIVE_APP_URL}/downloads/${manifest.apk.filename || 'quantro-messenger-latest.apk'}`;
+  return `./downloads/${expected.filename}`;
+}
+
+export function resolveDownloadPageUrl(): string {
+  // Scan the guide rather than a raw APK link that bypasses browser verification.
+  if (typeof window !== 'undefined' && /^https?:$/.test(window.location.protocol)) {
+    const page = new URL(window.location.href);
+    page.search = '';
+    page.hash = 'apk-indir';
+    return page.toString();
+  }
+  return `${LIVE_APP_URL}/tanitim/#apk-indir`;
 }
 
 function compareSemver(a: string, b: string): number {
@@ -194,24 +209,35 @@ export async function fetchReleaseManifest(): Promise<ReleaseManifest> {
 
   for (const cand of candidates) {
     try {
-      const resp = await fetch(cand.url, { cache: 'no-store' });
+      const resp = await fetch(cand.url, { cache: 'no-store', redirect: 'error', credentials: 'omit' });
       if (!resp.ok) continue;
       const data = await resp.json();
       if (data && typeof data.latest_version === 'string' && data.apk) {
         if (compareSemver(data.latest_version, FALLBACK_MANIFEST.latest_version) < 0) {
           continue;
         }
-        return {
+        // Never pair a live filename/version with the bundled SHA or signer metadata.
+        const manifest: ReleaseManifest = {
           ...FALLBACK_MANIFEST,
           ...data,
-          ota: data.ota ? { ...FALLBACK_MANIFEST.ota, ...data.ota } : FALLBACK_MANIFEST.ota,
-          apk: { ...FALLBACK_MANIFEST.apk, ...data.apk },
+          ota: data.ota,
+          apk: { ...data.apk },
           releases:
             Array.isArray(data.releases) && data.releases.length
               ? data.releases
               : FALLBACK_MANIFEST.releases,
           sync_source: cand.source,
         };
+        const expected = assertReleaseApk(manifest);
+        resolveApkDownloadUrl(manifest);
+        manifest.apk.sha256 = expected.sha256;
+        manifest.apk.size_label = `${(expected.size_bytes / 1024).toFixed(1)} KB`;
+        manifest.apk.min_android = typeof manifest.apk.min_android === 'string' ? manifest.apk.min_android : 'Belirtilmemiş';
+        manifest.apk.target_android = typeof manifest.apk.target_android === 'string' ? manifest.apk.target_android : 'Belirtilmemiş';
+        manifest.apk.signed_schemes = Array.isArray(manifest.apk.signed_schemes)
+          ? manifest.apk.signed_schemes.filter((x) => typeof x === 'string')
+          : [];
+        return manifest;
       }
     } catch {
       /* try next candidate */
@@ -223,79 +249,77 @@ export async function fetchReleaseManifest(): Promise<ReleaseManifest> {
 export async function downloadVerifiedApk(
   manifest: ReleaseManifest,
   onProgress: (state: { percent: number; label: string }) => void,
+  signal?: AbortSignal,
 ): Promise<{ sha256: string; verified: boolean; sizeBytes: number }> {
+  // Fail closed before network or Blob creation if reference or Web Crypto is missing.
+  signal?.throwIfAborted();
+  const expected = assertReleaseApk(manifest);
+  requireSha256();
   const primaryUrl = resolveApkDownloadUrl(manifest);
-  const fallbackUrl = `./downloads/${manifest.apk.filename || 'quantro-messenger-latest.apk'}`;
-  onProgress({ percent: 8, label: 'En güncel imzalı paket sunucudan alınıyor...' });
-
-  let resp: Response;
-  try {
-    resp = await fetch(primaryUrl, { cache: 'no-store' });
-    if (!resp.ok && primaryUrl !== fallbackUrl) {
-      resp = await fetch(fallbackUrl, { cache: 'no-store' });
-    }
-  } catch {
-    resp = await fetch(fallbackUrl, { cache: 'no-store' });
-  }
-
+  onProgress({ percent: 8, label: 'Sürüme bağlı paket alınıyor...' });
+  const resp = await fetch(primaryUrl, { cache: 'no-store', redirect: 'error', credentials: 'omit', signal });
+  signal?.throwIfAborted();
   if (!resp.ok) {
     throw new Error(`APK indirilemedi (HTTP ${resp.status})`);
   }
 
-  const total = Number(resp.headers.get('content-length') || manifest.apk.size_bytes || 0);
-  const chunks: Uint8Array[] = [];
+  const total = expected.size_bytes;
+  const declared = resp.headers.get('content-length');
+  if (declared !== null && Number(declared) !== total) {
+    throw new Error('Sunucunun bildirdiği dosya boyutu sürüm referansıyla uyuşmuyor.');
+  }
+  const merged = new Uint8Array(total);
   let loaded = 0;
 
   if (resp.body && typeof resp.body.getReader === 'function') {
     const reader = resp.body.getReader();
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (value) {
-        chunks.push(value);
-        loaded += value.byteLength;
-        const pct = total > 0 ? Math.min(92, Math.round((loaded / total) * 92)) : 65;
-        onProgress({ percent: pct, label: `İndiriliyor... ${(loaded / 1024).toFixed(1)} KB` });
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        signal?.throwIfAborted();
+        if (done) break;
+        if (value) {
+          if (loaded + value.byteLength > total) {
+            await reader.cancel().catch(() => {});
+            throw new Error('APK boyutu sürüm referansını aştı; indirme durduruldu.');
+          }
+          merged.set(value, loaded);
+          loaded += value.byteLength;
+          onProgress({ percent: Math.min(92, Math.round((loaded / total) * 92)), label: `İndiriliyor... ${(loaded / 1024).toFixed(1)} KB` });
+        }
       }
+    } catch (err) {
+      await reader.cancel().catch(() => {});
+      throw err;
+    } finally {
+      reader.releaseLock();
     }
   } else {
-    const ab = new Uint8Array(await resp.arrayBuffer());
-    chunks.push(ab);
-    loaded = ab.byteLength;
+    // Modern Fetch always provides a stream; refuse unbounded buffering.
+    throw new Error('Bu tarayıcı güvenli boyut sınırlı indirmeyi desteklemiyor.');
   }
-
-  const merged = new Uint8Array(loaded);
-  let offset = 0;
-  for (const ch of chunks) {
-    merged.set(ch, offset);
-    offset += ch.byteLength;
+  if (loaded !== total) {
+    throw new Error('APK boyutu sürüm referansıyla uyuşmuyor; dosya kaydedilmedi.');
   }
-
-  onProgress({ percent: 96, label: 'SHA-256 kriptografik bütünlük doğrulanıyor...' });
-
-  let actualSha256 = '';
-  let verified = true;
-  if (globalThis.crypto?.subtle) {
-    const digest = await globalThis.crypto.subtle.digest('SHA-256', merged.buffer);
-    actualSha256 = Array.from(new Uint8Array(digest))
-      .map((b) => b.toString(16).padStart(2, '0'))
-      .join('');
-    const expected = (manifest.apk.sha256 || '').trim().toLowerCase();
-    if (expected.length === 64 && actualSha256 !== expected) {
-      throw new Error('SHA-256 bütünlük doğrulaması başarısız!');
-    }
+  onProgress({ percent: 96, label: 'SHA-256 bütünlüğü karşılaştırılıyor...' });
+  const result = await verifyApkBytes(merged.buffer, expected);
+  // WebCrypto itself cannot be aborted; never save a stale result after the
+  // reference switches, even if the old digest completes successfully.
+  signal?.throwIfAborted();
+  if (!result.matched) {
+    throw new Error('SHA-256 referansı eşleşmedi; dosya kaydedilmedi.');
   }
 
   const blob = new Blob([merged], { type: 'application/vnd.android.package-archive' });
   const blobUrl = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = blobUrl;
-  a.download = manifest.apk.filename || `quantro-messenger-v${manifest.latest_version}.apk`;
+  a.download = expected.filename;
   document.body.appendChild(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(blobUrl), 10_000);
 
-  onProgress({ percent: 100, label: 'SHA-256 doğrulandı ve indirme tamamlandı ✓' });
-  return { sha256: actualSha256 || manifest.apk.sha256, verified, sizeBytes: loaded };
+  onProgress({ percent: 100, label: 'SHA-256 referansı eşleşti; dosya kaydedildi ✓' });
+  return { sha256: result.actualSha256, verified: true, sizeBytes: loaded };
 }

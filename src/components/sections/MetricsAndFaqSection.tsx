@@ -10,11 +10,11 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Android APK paketinin bütünlüğünü nasıl doğrulayabilirim?',
-    a: 'Dağıtılan APK paketi APK Signature Scheme v2 + v3 ile imzalanmıştır. Ayrıca indirme sırasında tarayıcı SHA-256 özetini otomatik kontrol eder; isterseniz özet değerini elle de karşılaştırabilirsiniz.',
+    a: 'İndirme bölümündeki yerel dosya kontrolü boyutu ve SHA-256 özetini yayımlanan sürüm kaydıyla karşılaştırır. APK imzası ve yayımcı sertifikası ayrı doğrulanmalıdır; referansla eşleşme tek başına kurulum güvenliği kanıtı değildir.',
   },
   {
     q: 'Her güncellemede yeniden APK indirmem gerekir mi?',
-    a: 'Hayır. APK\'yı bir kez kurmanız yeterlidir. Sonraki güncellemeler Ayarlar → Uygulama güncellemeleri üzerinden uygulama içi OTA ile önbellek yenilenerek uygulanır.',
+    a: 'Her zaman değil. Sürüm kaydında APK güncellemesi gerekiyor mu kontrol edin. OTA önbellek yenilemesi yerel Android paketi veya imzası değişikliklerinin yerine geçmez.',
   },
   {
     q: 'iPhone veya masaüstünde nasıl kullanılır?',
@@ -91,7 +91,7 @@ export function MetricsAndFaqSection({
               Quantro Messenger&apos;ı hemen deneyin.
             </h2>
             <p className="mt-1.5 text-sm text-zinc-400">
-              İmzalı Android APK (v{manifest.latest_version}) veya tarayıcı üzerinden kurulumsuz
+              Android APK sürüm kaydı (v{manifest.latest_version}) veya tarayıcı üzerinden kurulumsuz
               erişim.
             </p>
           </div>
