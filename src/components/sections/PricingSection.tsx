@@ -10,7 +10,7 @@ const PLANS = [
     priceTr: '0 TL',
     priceUsd: '$0',
     period: '/ süresiz',
-    desc: 'Kişisel kullanım için reklamsız, izleyicisiz post-kuantum mesajlaşma.',
+    desc: 'Kişisel verisiz değerlendirme için araştırma sürümü.',
     highlight: false,
     cta: 'Ücretsiz Başla',
     href: LIVE_APP_URL,
@@ -28,7 +28,7 @@ const PLANS = [
     priceTr: '149 TL',
     priceUsd: '$4.99',
     period: '/ ay',
-    desc: 'Avukat, doktor, danışman ve bağımsız uzmanlar için genişletilmiş kapasite.',
+    desc: 'Gelecekteki profesyonel kapasite planı; gerçek veriyle kullanıma hazır değil.',
     highlight: false,
     cta: "Pro'ya Geç",
     href: LIVE_APP_URL,
@@ -46,15 +46,15 @@ const PLANS = [
     priceTr: '290 TL',
     priceUsd: '$9.90',
     period: '/ kullanıcı / ay',
-    desc: 'KVKK ve GDPR uyumlu hukuk büroları, klinikler, finans ve Ar-Ge ekipleri.',
+    desc: 'Gelecekteki kurum planı; KVKK/GDPR veya güvenlik uyumu doğrulanmadı.',
     highlight: true,
     cta: 'Ekibini Kur',
     href: LIVE_APP_URL,
     perks: [
       'Merkezi yönetim paneli (koltuk ve anında oturum iptali)',
       'Zorunlu Android FLAG_SECURE ve kurumsal filigran',
-      'Müvekkil/hasta için kurulumsuz tek kullanımlık misafir odası',
-      'KVKK / GDPR metadata denetim günlüğü ve JSON dışa aktarım',
+      'Tek kullanımlık misafir odası tasarım hedefi',
+      'Metadata denetim günlüğü tasarımı; uyum onayı yok',
     ],
   },
   {
@@ -64,14 +64,14 @@ const PLANS = [
     priceTr: 'Özel Lisans',
     priceUsd: '$15K+/yıl',
     period: '/ kurum',
-    desc: 'Savunma, banka ve kamu kurumları için kendi altyapınızda kapalı devre kurulum.',
+    desc: 'Gelecekteki kurum içi dağıtım taslağı; gerçek kurumsal kullanım doğrulanmadı.',
     highlight: false,
     cta: 'Docker Paketini İncele',
     href: `${GITHUB_REPO_URL}/blob/main/docker-compose.sovereign.yml`,
     perks: [
       'Tek komut Docker Compose / Kubernetes dağıtımı',
-      'Kendi PostgreSQL 16, Redis 7, 50K+ WS ve coturn TURN',
-      'Tam veri egemenliği: tek bayt kurum dışına çıkmaz',
+      'PostgreSQL, Redis, WebSocket ve TURN mimari hedefi',
+      'Veri egemenliği hedefi; bağımsız doğrulama bekliyor',
       'Kurumsal SSO, özel SLA ve güvenlik danışmanlığı',
     ],
   },
@@ -158,11 +158,10 @@ export function PricingSection() {
         <div className="max-w-2xl">
           <div className="font-mono text-xs text-zinc-500">03 / PLANLAR &amp; KARŞILAŞTIRMA</div>
           <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
-            Bireysel kullanıcıya ücretsiz. Ekipler ve kurumlar için şeffaf lisans.
+            Ürün planları ve fiyatlandırma taslağı.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Quantro veri satmaz ve reklam göstermez. Sürdürülebilir gelir modeli Pro kapasite
-            paketleri, Vault Teams koltuk lisansı ve Sovereign kurum içi dağıtımından gelir.
+            Aşağıdaki fiyatlar ve özellikler plan taslağıdır; gerçek satış, hizmet seviyesi, özellik kullanılabilirliği veya mevzuat uyumu doğrulanmış değildir. Hassas veri kullanmayın.
           </p>
         </div>
 
@@ -182,7 +181,7 @@ export function PricingSection() {
                   <span className="font-mono text-[11px] text-zinc-400">{plan.audience}</span>
                   {plan.highlight && (
                     <span className="rounded bg-[#2563eb]/20 px-2 py-0.5 font-mono text-[10px] font-medium text-blue-300">
-                      Önerilen
+                      Taslak
                     </span>
                   )}
                 </div>
@@ -212,7 +211,7 @@ export function PricingSection() {
               </div>
 
               <a
-                href={plan.href}
+                href={GITHUB_REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`mt-6 inline-flex w-full items-center justify-center rounded-lg px-4 py-2.5 text-xs font-semibold transition-colors ${
@@ -221,7 +220,7 @@ export function PricingSection() {
                     : 'border border-white/12 bg-white/[0.03] text-zinc-100 hover:bg-white/[0.08]'
                 }`}
               >
-                {plan.cta}
+                Kaynak kodu incele
               </a>
             </div>
           ))}
@@ -230,14 +229,14 @@ export function PricingSection() {
         {/* Clean Architectural Comparison Matrix */}
         <div className="mt-10 overflow-hidden rounded-xl border border-white/[0.08] bg-[#111114]">
           <div className="border-b border-white/[0.08] px-5 py-3.5">
-            <h3 className="text-sm font-semibold text-white">Mimari Karşılaştırma</h3>
+            <h3 className="text-sm font-semibold text-white">Araştırılan mimari özellikler (bağımsız karşılaştırma yapılmadı)</h3>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[660px] text-left text-xs">
               <thead>
                 <tr className="border-b border-white/[0.08] font-mono text-[11px] text-zinc-500">
                   <th className="px-5 py-3 font-medium">YETENEK</th>
-                  <th className="px-4 py-3 text-center font-medium text-white">QUANTRO v24</th>
+                  <th className="px-4 py-3 text-center font-medium text-white">QUANTRO HEDEFİ</th>
                   <th className="px-4 py-3 text-center font-medium">WHATSAPP</th>
                   <th className="px-4 py-3 text-center font-medium">TELEGRAM</th>
                   <th className="px-4 py-3 text-center font-medium">SIGNAL</th>
@@ -249,19 +248,19 @@ export function PricingSection() {
                   <tr key={row.feature} className="hover:bg-white/[0.02]">
                     <td className="px-5 py-3.5 text-zinc-200">{row.feature}</td>
                     <td className="px-4 py-3.5 text-center font-mono text-[11px] font-medium text-emerald-400">
-                      {row.quantro}
+                      Doğrulanmadı
                     </td>
                     <td className="px-4 py-3.5 text-center">
-                      <StatusIcon state={row.whatsapp} />
+                      —
                     </td>
                     <td className="px-4 py-3.5 text-center">
-                      <StatusIcon state={row.telegram} />
+                      —
                     </td>
                     <td className="px-4 py-3.5 text-center">
-                      <StatusIcon state={row.signal} />
+                      —
                     </td>
                     <td className="px-4 py-3.5 text-center">
-                      <StatusIcon state={row.slack} />
+                      —
                     </td>
                   </tr>
                 ))}

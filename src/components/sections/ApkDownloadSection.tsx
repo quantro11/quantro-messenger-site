@@ -352,6 +352,7 @@ export function ApkDownloadSection({ manifest }: { manifest: ReleaseManifest }) 
 
             {tab === 'changelog' && (
               <div className="space-y-4">
+                <p className="rounded-lg border border-white/10 p-3 text-xs text-zinc-400">Sürüm notları yayımlayanın geçmiş kayıtlarıdır; bağımsız güvenlik, kapasite veya mevzuat doğrulaması değildir.</p>
                 {manifest.releases.map((rel, idx) => (
                   <div
                     key={rel.version}

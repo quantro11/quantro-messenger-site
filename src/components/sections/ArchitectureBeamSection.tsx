@@ -7,28 +7,28 @@ const PIPELINE_STEPS = [
     title: 'Post-Kuantum Anahtar Kapsülleme',
     spec: 'NIST FIPS 203 ML-KEM-768 + RSA-OAEP-4096',
     detail:
-      'Her alıcının çevrimdışı PreKey demetiyle 1088 baytlık ML-KEM-768 kapsülü üretilir ve RSA-OAEP-4096 ile HKDF-SHA-512 üzerinden birleştirilir.',
+      'Tasarım hedefi: bir alıcı PreKey demetiyle hibrit anahtar kapsülleme. Gerçek uygulama ve anahtar yaşam döngüsü ayrıca doğrulanmalıdır.',
   },
   {
     step: '02',
     title: 'İleri Gizlilik & Zarf Mühürleme',
     spec: 'ECDH P-256 Double Ratchet + AES-256-GCM',
     detail:
-      'Her mesaj yeni zincir anahtarı türetir. Şifreli metin oda kimliğine AAD ile bağlanır ve RSA-PSS ile imzalanır.',
+      'Tasarım hedefi: mesaj başına zincir anahtarı, bağlam bütünlüğü ve imza. Uygulama davranışı bağımsız kabul bekliyor.',
   },
   {
     step: '03',
-    title: 'Sıfır Bilgi İletimi',
+    title: 'Veri Erişim Sınırı (Hedef)',
     spec: 'Zero-Trust BFF · PostgreSQL FORCE RLS',
     detail:
-      'Tarayıcıya hiçbir veritabanı anahtarı gönderilmez. Kimlik doğrulama AES-256-GCM şifreli HttpOnly çerezle, veri erişimi parametreli PL/pgSQL ile yürür.',
+      'Tasarım hedefi: yetki sınırı, güvenli oturum ve veritabanı erişim politikaları. Üretim ortamı kabulü bekleniyor.',
   },
   {
     step: '04',
     title: 'Cihaz İçi Çözümleme & Koruma',
     spec: 'Non-Extractable WebCrypto · FLAG_SECURE',
     detail:
-      'Özel anahtarlar cihazda kalır. Kalkanlı odalarda Android FLAG_SECURE ekran görüntüsünü ve kaydını işletim sistemi düzeyinde engeller.',
+      'Anahtar saklama ve Android ekran koruması bağımsız test gerektirir. Bu sayfa anahtarların yalnız cihazda kaldığını veya ekran kaydının kesin engellendiğini garanti etmez.',
   },
 ];
 
@@ -38,7 +38,7 @@ const SPEC_ROWS = [
   { label: 'Simetrik & Ratchet', value: 'AES-256-GCM (AAD bağlı) · ECDH P-256 DH Ratchet + HMAC-SHA-512' },
   { label: 'Parçalı Medya E2EE', value: '2 MB bloklarla istemci tarafı AES-256-GCM + SHA-256 bütünlük (50 MB / Pro 2 GB)' },
   { label: 'Oturum & İçerik Güvenliği', value: 'HttpOnly + SameSite=Strict AES-256-GCM çerez · CSP script-src \'self\' (0 CDN)' },
-  { label: 'Gerçek Zamanlı İletim', value: '50K+ bağlantılı kalıcı WebSocket Gateway (Docker) + otomatik SSE yedeği' },
+  { label: 'Gerçek Zamanlı İletim', value: 'WebSocket Gateway (Docker) + SSE tasarım alternatifi; kapasite ölçülmedi' },
 ];
 
 export function ArchitectureBeamSection() {
@@ -48,11 +48,10 @@ export function ArchitectureBeamSection() {
         <div className="max-w-2xl">
           <div className="font-mono text-xs text-zinc-500">01 / GÜVENLİK MİMARİSİ</div>
           <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
-            Mesaj cihazınızdan çıkmadan dört katmanda şifrelenir.
+            Araştırılan dört güvenlik katmanı.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Sunucu ve veritabanı yalnızca şifreli zarfları taşır. Özel anahtarlar, sohbet metni ve
-            medya içeriği sunucu tarafında hiçbir aşamada açılmaz.
+            Aşağıdaki mimari tasarım hedeflerini gösterir. Mevcut sürümde sunucu erişimi, şifreleme, anahtar yönetimi ve üretim yetkileri bağımsız doğrulanmadı. Hassas veya kişisel veri kullanılmamalıdır.
           </p>
         </div>
 
@@ -78,7 +77,7 @@ export function ArchitectureBeamSection() {
         {/* Concise Technical Specification Table */}
         <div className="mt-8 overflow-hidden rounded-xl border border-white/[0.08] bg-[#111114]">
           <div className="border-b border-white/[0.08] px-5 py-3 font-mono text-[11px] text-zinc-400">
-            KRİPTOGRAFİK &amp; ALTYAPI ÖZETİ
+            KRİPTOGRAFİK &amp; ALTYAPI TASARIM HEDEFLERİ
           </div>
           <dl className="divide-y divide-white/[0.06]">
             {SPEC_ROWS.map((row) => (

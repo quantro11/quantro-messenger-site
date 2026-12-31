@@ -6,7 +6,7 @@ import { QuantroLogo } from '../ui/QuantroLogo';
 const FAQ_ITEMS = [
   {
     q: 'Quantro Messenger mesajlarımı sunucu okuyabilir mi?',
-    a: 'Hayır. Tüm metinler, yanıtlar, görev kartları ve 50 MB\'a kadar dosya ekleri cihazınızda NIST FIPS 203 ML-KEM-768 + RSA-OAEP-4096 + ECDH Double Ratchet + AES-256-GCM ile şifrelenir. Sunucu yalnızca şifreli zarfları taşır ve saklar.',
+    a: 'Mevcut sürüm için sunucunun erişemeyeceği bağımsız olarak doğrulanmadı. Anahtar saklama, uçtan uca şifreleme ve erişim politikaları inceleniyor. Hassas veya kişisel veri göndermeyin.',
   },
   {
     q: 'Android APK paketinin bütünlüğünü nasıl doğrulayabilirim?',
@@ -22,7 +22,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Kurum içi (On-Premise) kurulum ve KVKK uyumluluğu nasıl sağlanıyor?',
-    a: 'Depoda yer alan docker-compose.sovereign.yml ile PostgreSQL 16, Redis 7, 50K+ WebSocket Gateway ve coturn TURN kendi sunucunuzda ayağa kalkar. Yönetim panelinden oturum iptali ve 6698 sayılı KVKK uyumlu JSON denetim raporu alınabilir.',
+    a: 'Kurum içi Docker mimarisi araştırma aşamasındadır. Kapasite, güvenlik ve KVKK/GDPR uyumu doğrulanmadı; gerçek kurumsal veriyle kullanmayın.',
   },
 ];
 
@@ -88,7 +88,7 @@ export function MetricsAndFaqSection({
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center">
           <div>
             <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-              Quantro Messenger&apos;ı hemen deneyin.
+              Quantro Messenger araştırma sürümünü inceleyin.
             </h2>
             <p className="mt-1.5 text-sm text-zinc-400">
               Android APK sürüm kaydı (v{manifest.latest_version}) veya tarayıcı üzerinden kurulumsuz
@@ -110,7 +110,7 @@ export function MetricsAndFaqSection({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg border border-white/14 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-zinc-100 transition-colors hover:bg-white/[0.07]"
             >
-              <span>Web&apos;de Aç</span>
+              <span>Web Deneme Sürümünü Aç</span>
               <ArrowUpRight className="h-4 w-4 text-zinc-400" />
             </a>
           </div>

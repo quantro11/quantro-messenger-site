@@ -36,17 +36,16 @@ export function HeroSection({
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.35fr_0.85fr] lg:items-end">
           <div>
             <div className="font-mono text-xs text-zinc-400">
-              v{manifest.latest_version} · NIST FIPS 203 ML-KEM-768 + RSA-4096 · Açık Kaynak (MIT)
+              v{manifest.latest_version} · Araştırma sürümü · Açık Kaynak (MIT)
             </div>
             <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl lg:text-[56px] lg:leading-[1.06]">
-              Post-kuantum uçtan uca şifreli mesajlaşma.
+              Post-kuantum mesajlaşma araştırması.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-[17px]">
-              Quantro Messenger, mesajları ve 50 MB&apos;a kadar dosya eklerini cihazdan çıkmadan
-              önce <span className="text-zinc-200">ML-KEM-768</span>,{' '}
+              Quantro Messenger, <span className="text-zinc-200">ML-KEM-768</span>,{' '}
               <span className="text-zinc-200">RSA-OAEP-4096</span> ve{' '}
-              <span className="text-zinc-200">ECDH Double Ratchet</span> ile şifreler. Sunucu düz
-              metni hiçbir zaman görmez.
+              <span className="text-zinc-200">ECDH Double Ratchet</span> gibi yaklaşımları araştırır.
+              Mevcut sürümün uçtan uca güvenliği bağımsız olarak doğrulanmadı. Hassas veya kişisel veri kullanmayın.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -68,7 +67,7 @@ export function HeroSection({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-white/14 bg-white/[0.03] px-5 py-3 text-sm font-medium text-zinc-100 transition-colors hover:border-white/25 hover:bg-white/[0.07]"
               >
-                <span>Web Uygulamasını Aç</span>
+                <span>Web Deneme Sürümünü Aç</span>
                 <ArrowUpRight className="h-4 w-4 text-zinc-400" />
               </a>
             </div>
@@ -88,8 +87,8 @@ export function HeroSection({
             </div>
             <div className="bg-[#111114] p-4">
               <dt className="text-[10.5px] tracking-wider text-zinc-500 uppercase">Otomatik Doğrulama</dt>
-              <dd className="mt-1.5 text-sm font-medium text-white">112 / 112 Test</dd>
-              <dd className="mt-0.5 text-[11px] text-zinc-400">Strict CSP · Zero-Leak</dd>
+              <dd className="mt-1.5 text-sm font-medium text-white">İnceleme sürüyor</dd>
+              <dd className="mt-0.5 text-[11px] text-zinc-400">Üretim güvenliği doğrulanmadı</dd>
             </div>
             <div className="bg-[#111114] p-4">
               <dt className="text-[10.5px] tracking-wider text-zinc-500 uppercase">Güncelleme</dt>
@@ -106,7 +105,7 @@ export function HeroSection({
             <div className="flex items-center gap-2.5">
               <QuantroLogo className="h-5 w-5" />
               <span className="font-mono text-xs text-zinc-400">
-                quantro-messenger.vercel.app
+                Temsili arayüz · gerçek oturum değil
               </span>
             </div>
 
@@ -116,7 +115,7 @@ export function HeroSection({
               className="flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#09090b] p-0.5"
             >
               {[
-                { id: 'chat' as const, label: 'Şifreli Sohbet' },
+                { id: 'chat' as const, label: 'Temsili sohbet' },
                 { id: 'crypto' as const, label: 'ML-KEM-768 & BB84' },
                 { id: 'ota' as const, label: 'OTA Güncelleme' },
               ].map((tab) => (
@@ -162,7 +161,7 @@ export function HeroSection({
                       },
                       {
                         name: 'Hukuk & Uyum',
-                        msg: 'KVKK denetim kaydı indirildi.',
+                        msg: 'Örnek denetim kaydı (temsili).',
                         time: '13:45',
                         active: false,
                         unread: 2,
@@ -296,7 +295,7 @@ export function HeroSection({
                       NIST FIPS 203 ML-KEM-768 &amp; BB84 Eğitim Simülatörü
                     </h2>
                     <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-                      Gerçek mesaj şifreleme ML-KEM-768 + RSA-OAEP-4096 hibrit kapsülleme ile
+                      Tasarımda ML-KEM-768 + RSA-OAEP-4096 hibrit kapsülleme ile
                       çalışır. Aşağıdaki BB84 aracı Shor–Preskill %11 QBER eşiğini gösteren eğitim
                       ve test simülatörüdür.
                     </p>
@@ -379,7 +378,7 @@ export function HeroSection({
                 >
                   {eveDetected
                     ? 'Simülasyon sonucu: Intercept-resend müdahalesi QBER değerini %24.8 seviyesine çıkardı (>%11). Oturum tuzu reddedildi.'
-                    : 'Gerçek iletimde tüm mesaj anahtarları NIST SP 800-227 hibrit birleştirici (HKDF-SHA-512) ile ML-KEM-768 + RSA-OAEP-4096 üzerinden türetilir.'}
+                    : 'Öğretici gösterim: hedeflenen hibrit anahtar yaklaşımı. Mevcut iletimin güvenlik garantisi değildir.'}
                 </div>
               </div>
             )}

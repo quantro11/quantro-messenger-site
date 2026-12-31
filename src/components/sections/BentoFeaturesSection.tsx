@@ -14,42 +14,42 @@ const CAPABILITIES = [
     tag: 'PREKEY · ML-KEM-768',
     title: 'Çevrimdışı PreKey & Post-Kuantum E2EE',
     description:
-      'Karşı taraf çevrimdışı olsa bile yayınlanan PreKey demeti üzerinden ilk mesajdan itibaren ML-KEM-768 + RSA-4096 şifrelemesi başlar. 60 haneli Güvenlik Numarası ile kimlik doğrulaması yapılabilir.',
+      'Çevrimdışı PreKey ve hibrit şifreleme mimari hedefleridir; mesaj güvenliği ve kimlik doğrulaması bağımsız kabul bekliyor.',
   },
   {
     icon: ShieldCheck,
     tag: 'ANDROID FLAG_SECURE',
     title: 'Kalkanlı Gizli Odalar & Adli Filigran',
     description:
-      'Hassas görüşmeler için Android FLAG_SECURE ile ekran görüntüsü ve kayıt engellenir. Dinamik oturum filigranı ve 30 saniyelik otomatik pano temizleme dahildir.',
+      'Android ekran koruması, oturum filigranı ve pano temizleme tasarım hedefleridir; hassas görüşmelerde kullanılmamalıdır.',
   },
   {
     icon: Link2,
     tag: 'QINV1 · KURULUMSUZ',
     title: 'Numarasız, Tek Kullanımlık Misafir Daveti',
     description:
-      'Telefon numaranızı paylaşmadan AES-256-GCM şifreli süreli davet bağlantısı veya QR kod oluşturun. Müvekkil veya misafir uygulama kurmadan tek tıkla şifreli odaya girer.',
+      'Misafir daveti ve süreli bağlantı araştırma kapsamındadır; yetkilendirme ve gizlilik doğrulanmadan gerçek kullanıcı veya müvekkil verisi girilmemelidir.',
   },
   {
     icon: Layers,
     tag: 'ÇALIŞMA ALANLARI · ARAMA',
     title: 'İş / Aile Profilleri, E2EE Görevler & Sesli Döküm',
     description:
-      'Sohbetleri çalışma alanlarına ayırıp alan bazlı susturun. Sohbet içinde şifreli görev/karar kartları oluşturun ve tüm çözülmüş mesajlar ile sesli dökümlerde cihaz içi tam metin arama (Ctrl+Shift+F) yapın.',
+      'Çalışma alanı, görev kartı ve yerel arama tasarım hedefleridir; gerçek kullanıcı verisi işlenmeden test edilmelidir.',
   },
   {
     icon: PhoneCall,
     tag: 'DTLS-SRTP · WEB PUSH',
     title: 'Aynasız HD Görüntülü Arama & Arka Plan Bildirim',
     description:
-      'Aynalama olmadan doğal ön/arka kamera geçişli görüntülü görüşmeler, VAPID arka plan uyandırma bildirimleri, WhatsApp .webp/.wastickers aktarımı ve 50 MB parçalı şifreli medya paylaşımı.',
+      'Görüntülü arama, arka plan bildirimleri ve medya paylaşımı araştırma kapsamındadır. Fiziksel cihaz ve veri koruma kabulü bekliyor.',
   },
   {
     icon: Server,
     tag: 'DOCKER COMPOSE · KVKK',
     title: 'Kurum İçi (On-Premise) & Merkezi Yönetim',
     description:
-      'Tek komutluk Docker Compose paketiyle PostgreSQL 16, Redis 7, 50K+ WebSocket Gateway ve coturn TURN kendi sunucunuzda çalışır. Kurumsal panelden koltuk yönetimi, anında oturum iptali ve KVKK JSON raporu alınır.',
+      'Kurum içi dağıtım ve yönetim araçları taslak mimaridir; kapasite, KVKK uyumu ve gerçek üretim güvenliği doğrulanmadı.',
   },
 ];
 
@@ -60,11 +60,10 @@ export function BentoFeaturesSection() {
         <div className="max-w-2xl">
           <div className="font-mono text-xs text-zinc-500">02 / YETENEKLER</div>
           <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
-            Günlük iletişim ve kurumsal gizlilik için pratik araçlar.
+            Araştırılan iletişim ve yönetim araçları.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Bireysel sohbet akışını korurken hukuk, sağlık, finans ve Ar-Ge ekiplerinin ihtiyaç
-            duyduğu kontrol katmanlarını ekler.
+            Özellikler tasarım ve deneme kapsamını gösterir. Gerçek hukuk, sağlık, finans veya kişisel veriyle kullanıma hazır değildir.
           </p>
         </div>
 
